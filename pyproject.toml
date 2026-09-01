@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "strand"
+version = "0.1.0"
+description = "Recover obfuscated strings (stack, tight, decoded, XOR) from x86/x64 ELF and PE binaries"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["unicorn>=2.0", "capstone>=5.0", "pefile>=2023.2", "pyelftools>=0.30"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
