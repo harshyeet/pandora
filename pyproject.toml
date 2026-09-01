@@ -13,3 +13,12 @@ dependencies = ["unicorn>=2.0", "capstone>=5.0", "pefile>=2023.2", "pyelftools>=
 
 [project.optional-dependencies]
 dev = ["pytest>=7"]
+
+[project.scripts]
+strand = "strand.cli:main"
+
+[tool.setuptools]
+packages = ["strand"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
