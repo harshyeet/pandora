@@ -33,3 +33,10 @@ class Section:
 
     def contains_offset(self, off: int) -> bool:
         return self.offset >= 0 and self.offset <= off < self.offset + self.file_size
+
+
+@dataclass
+class Segment:
+    va: int
+    size: int
+    data: bytes  # may be shorter than size (bss tail)
