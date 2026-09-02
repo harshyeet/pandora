@@ -95,3 +95,67 @@ class Binary:
                 chunk = seg.data[rel : rel + n]
                 return chunk + b"\x00" * (min(n, seg.size - rel) - len(chunk))
         return b""
+
+
+# --------------------------------------------------------------------------- ELF
+
+R_RELATIVE = 8  # same value for R_X86_64_RELATIVE and R_386_RELATIVE
+R_GLOB_DAT = 6
+R_JUMP_SLOT = 7
+
+
+def _load_elf(path: str, data: bytes) -> Binary:
+    from elftools.elf.elffile import ELFFile
+    from elftools.elf.relocation import RelocationSection
+    from elftools.elf.sections import SymbolTableSection
+
+    elf = ELFFile(io.BytesIO(data))
+    machine = elf["e_machine"]
+    if machine == "EM_X86_64":
+        bits = 64
+    elif machine == "EM_386":
+        bits = 32
+    else:
+        raise UnsupportedBinary(f"unsupported ELF machine {machine}")
+
+    loads = [s for s in elf.iter_segments() if s["p_type"] == "PT_LOAD"]
+    min_va = min((s["p_vaddr"] for s in loads), default=0)
+    bias = PIE_LOAD_BIAS if elf["e_type"] == "ET_DYN" and min_va < 0x10000 else 0
+
+    b = Binary(
+        path=path,
+        fmt="elf",
+        bits=bits,
+        abi="sysv" if bits == 64 else "cdecl",
+        raw=data,
+        entry=elf["e_entry"] + bias,
+        image_base=min_va + bias,
+    )
+
+    for seg in loads:
+        b.segments.append(Segment(seg["p_vaddr"] + bias, seg["p_memsz"], seg.data()))
+
+    for sec in elf.iter_sections():
+        if not sec["sh_flags"] & 0x2 or not sec["sh_addr"]:  # SHF_ALLOC
+            continue
+        nobits = sec["sh_type"] == "SHT_NOBITS"
+        b.sections.append(
+            Section(
+                name=sec.name,
+                va=sec["sh_addr"] + bias,
+                size=sec["sh_size"],
+                offset=-1 if nobits else sec["sh_offset"],
+                file_size=0 if nobits else sec["sh_size"],
+                executable=bool(sec["sh_flags"] & 0x4),
+                writable=bool(sec["sh_flags"] & 0x1),
+            )
+        )
+
+    for sec in elf.iter_sections():
+        if isinstance(sec, SymbolTableSection):
+            for sym in sec.iter_symbols():
+                if sym["st_info"]["type"] == "STT_FUNC" and sym["st_value"] and sym.name:
+                    va = sym["st_value"] + bias
+                    if va not in b.symbols or b.symbols[va][1] == 0:
+                        b.symbols[va] = (sym.name, sym["st_size"])
+    return b
