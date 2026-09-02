@@ -231,5 +231,16 @@ def _load_pe(path: str, data: bytes) -> Binary:
                 writable=bool(chars & 0x80000000),
             )
         )
+
+    if hasattr(pe, "DIRECTORY_ENTRY_EXPORT"):
+        for exp in pe.DIRECTORY_ENTRY_EXPORT.symbols:
+            if exp.address:
+                name = exp.name.decode() if exp.name else f"ord{exp.ordinal}"
+                b.symbols[base + exp.address] = (name, 0)
+    if hasattr(pe, "DIRECTORY_ENTRY_IMPORT"):
+        for entry in pe.DIRECTORY_ENTRY_IMPORT:
+            for imp in entry.imports:
+                name = imp.name.decode() if imp.name else f"ord{imp.ordinal}"
+                b.imports[imp.address] = name
     # PE images are emulated at their preferred base, so no relocations are needed.
     return b
