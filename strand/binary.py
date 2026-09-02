@@ -60,3 +60,15 @@ class Binary:
     @property
     def ptr_size(self) -> int:
         return self.bits // 8
+
+    def section_for_va(self, va: int) -> Section | None:
+        for s in self.sections:
+            if s.contains_va(va):
+                return s
+        return None
+
+    def section_for_offset(self, off: int) -> Section | None:
+        for s in self.sections:
+            if s.contains_offset(off):
+                return s
+        return None
