@@ -244,3 +244,23 @@ def _load_pe(path: str, data: bytes) -> Binary:
                 b.imports[imp.address] = name
     # PE images are emulated at their preferred base, so no relocations are needed.
     return b
+
+
+# --------------------------------------------------------------------------- raw
+
+
+def _load_raw(path: str, data: bytes, bits: int) -> Binary:
+    base = 0x10000000
+    b = Binary(
+        path=path,
+        fmt="raw",
+        bits=bits,
+        abi="sysv" if bits == 64 else "cdecl",
+        raw=data,
+        entry=base,
+        image_base=base,
+    )
+    b.segments.append(Segment(base, len(data), data))
+    b.sections.append(Section("shellcode", base, len(data), 0, len(data), True, True))
+    b.symbols[base] = ("shellcode_entry", len(data))
+    return b
