@@ -158,4 +158,26 @@ def _load_elf(path: str, data: bytes) -> Binary:
                     va = sym["st_value"] + bias
                     if va not in b.symbols or b.symbols[va][1] == 0:
                         b.symbols[va] = (sym.name, sym["st_size"])
+
+    word = "<Q" if bits == 64 else "<I"
+    for sec in elf.iter_sections():
+        if not isinstance(sec, RelocationSection):
+            continue
+        symtab = elf.get_section(sec["sh_link"]) if sec["sh_link"] else None
+        for rel in sec.iter_relocations():
+            rtype = rel["r_info_type"]
+            slot = rel["r_offset"] + bias
+            if rtype == R_RELATIVE:
+                if sec.is_RELA():
+                    value = rel["r_addend"] + bias
+                else:
+                    cur = b.read_va(slot, b.ptr_size)
+                    if len(cur) < b.ptr_size:
+                        continue
+                    value = struct.unpack(word, cur)[0] + bias
+                b.patches.append((slot, struct.pack(word, value & (2**bits - 1))))
+            elif rtype in (R_GLOB_DAT, R_JUMP_SLOT) and isinstance(symtab, SymbolTableSection):
+                sym = symtab.get_symbol(rel["r_info_sym"])
+                if sym is not None and sym.name:
+                    b.imports[slot] = sym.name
     return b
