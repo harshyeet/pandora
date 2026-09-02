@@ -181,3 +181,55 @@ def _load_elf(path: str, data: bytes) -> Binary:
                 if sym is not None and sym.name:
                     b.imports[slot] = sym.name
     return b
+
+
+# --------------------------------------------------------------------------- PE
+
+
+def _load_pe(path: str, data: bytes) -> Binary:
+    import pefile
+
+    try:
+        pe = pefile.PE(data=data, fast_load=False)
+    except pefile.PEFormatError as e:
+        raise UnsupportedBinary(f"bad PE: {e}") from e
+    machine = pe.FILE_HEADER.Machine
+    if machine == 0x8664:
+        bits = 64
+    elif machine == 0x14C:
+        bits = 32
+    else:
+        raise UnsupportedBinary(f"unsupported PE machine {machine:#x}")
+
+    base = pe.OPTIONAL_HEADER.ImageBase
+    b = Binary(
+        path=path,
+        fmt="pe",
+        bits=bits,
+        abi="ms" if bits == 64 else "cdecl",
+        raw=data,
+        entry=base + pe.OPTIONAL_HEADER.AddressOfEntryPoint,
+        image_base=base,
+    )
+    hdr = pe.OPTIONAL_HEADER.SizeOfHeaders
+    b.segments.append(Segment(base, hdr, data[:hdr]))
+    for sec in pe.sections:
+        name = sec.Name.rstrip(b"\x00").decode("latin-1")
+        va = base + sec.VirtualAddress
+        vsize = max(sec.Misc_VirtualSize, sec.SizeOfRawData)
+        raw_size = min(sec.SizeOfRawData, sec.Misc_VirtualSize or sec.SizeOfRawData)
+        chars = sec.Characteristics
+        b.segments.append(Segment(va, vsize, sec.get_data()[:raw_size]))
+        b.sections.append(
+            Section(
+                name=name,
+                va=va,
+                size=vsize,
+                offset=sec.PointerToRawData if raw_size else -1,
+                file_size=raw_size,
+                executable=bool(chars & 0x20000000 or chars & 0x20),
+                writable=bool(chars & 0x80000000),
+            )
+        )
+    # PE images are emulated at their preferred base, so no relocations are needed.
+    return b
