@@ -72,3 +72,26 @@ class Binary:
             if s.contains_offset(off):
                 return s
         return None
+
+    def offset_to_va(self, off: int) -> int | None:
+        s = self.section_for_offset(off)
+        if s is None:
+            return None
+        return s.va + (off - s.offset)
+
+    def exec_sections(self) -> list[Section]:
+        return [s for s in self.sections if s.executable and s.file_size > 0]
+
+    def section_bytes(self, s: Section) -> bytes:
+        if s.offset < 0:
+            return b""
+        return self.raw[s.offset : s.offset + s.file_size]
+
+    def read_va(self, va: int, n: int) -> bytes:
+        """Read initial (file-backed) bytes at a virtual address."""
+        for seg in self.segments:
+            if seg.va <= va < seg.va + seg.size:
+                rel = va - seg.va
+                chunk = seg.data[rel : rel + n]
+                return chunk + b"\x00" * (min(n, seg.size - rel) - len(chunk))
+        return b""
