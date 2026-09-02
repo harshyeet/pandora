@@ -40,3 +40,23 @@ class Segment:
     va: int
     size: int
     data: bytes  # may be shorter than size (bss tail)
+
+
+@dataclass
+class Binary:
+    path: str
+    fmt: str  # "elf" | "pe" | "raw"
+    bits: int  # 32 | 64
+    abi: str  # "sysv" | "ms" | "cdecl"
+    raw: bytes
+    entry: int
+    image_base: int
+    sections: list[Section] = field(default_factory=list)
+    segments: list[Segment] = field(default_factory=list)
+    symbols: dict[int, tuple[str, int]] = field(default_factory=dict)  # va -> (name, size)
+    imports: dict[int, str] = field(default_factory=dict)  # import slot va -> name
+    patches: list[tuple[int, bytes]] = field(default_factory=list)  # relocations to apply
+
+    @property
+    def ptr_size(self) -> int:
+        return self.bits // 8
