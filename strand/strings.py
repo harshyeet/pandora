@@ -29,3 +29,19 @@ class StringHit:
     xor_key: int | None = None
     score: float = 0.0
     tags: list[str] = field(default_factory=list)
+
+    def to_dict(self) -> dict:
+        d = {
+            "value": self.value,
+            "kind": self.kind,
+            "encoding": self.encoding,
+            "score": round(self.score, 2),
+            "tags": self.tags,
+        }
+        for k in ("offset", "va", "function", "callsite", "xor_key"):
+            v = getattr(self, k)
+            if v is not None:
+                d[k] = v
+        if self.section:
+            d["section"] = self.section
+        return d
