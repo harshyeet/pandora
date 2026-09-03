@@ -56,3 +56,20 @@ def extract(data: bytes, min_len: int = 4) -> list[tuple[int, str, str]]:
         out.append((m.start(), m.group().decode("utf-16le"), "utf-16le"))
     out.sort(key=lambda t: t[0])
     return out
+
+
+def static_strings(binary, min_len: int = 4) -> list[StringHit]:
+    hits = []
+    for off, value, enc in extract(binary.raw, min_len):
+        sec = binary.section_for_offset(off)
+        hits.append(
+            StringHit(
+                value=value,
+                kind="static",
+                encoding=enc,
+                offset=off,
+                va=binary.offset_to_va(off),
+                section=sec.name if sec else None,
+            )
+        )
+    return hits
