@@ -97,6 +97,20 @@ class Binary:
         return b""
 
 
+def load(path: str, raw_arch: int | None = None) -> Binary:
+    with open(path, "rb") as fh:
+        data = fh.read()
+    if data[:4] == b"\x7fELF":
+        return _load_elf(path, data)
+    if data[:2] == b"MZ":
+        return _load_pe(path, data)
+    if raw_arch in (32, 64):
+        return _load_raw(path, data, raw_arch)
+    raise UnsupportedBinary(
+        "not an ELF or PE file (use --raw 32|64 to treat it as shellcode)"
+    )
+
+
 # --------------------------------------------------------------------------- ELF
 
 R_RELATIVE = 8  # same value for R_X86_64_RELATIVE and R_386_RELATIVE
