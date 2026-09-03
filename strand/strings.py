@@ -45,3 +45,14 @@ class StringHit:
         if self.section:
             d["section"] = self.section
         return d
+
+
+def extract(data: bytes, min_len: int = 4) -> list[tuple[int, str, str]]:
+    """Return (offset, value, encoding) for every ASCII and UTF-16LE run in *data*."""
+    out: list[tuple[int, str, str]] = []
+    for m in _ascii_re(min_len).finditer(data):
+        out.append((m.start(), m.group().decode("ascii"), "ascii"))
+    for m in _utf16_re(min_len).finditer(data):
+        out.append((m.start(), m.group().decode("utf-16le"), "utf-16le"))
+    out.sort(key=lambda t: t[0])
+    return out
