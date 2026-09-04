@@ -31,3 +31,33 @@ JUMPS = {
     "js", "jns", "jo", "jno", "jp", "jnp", "jc", "jnc", "loop", "loope", "loopne",
     "jrcxz", "jecxz",
 }
+
+
+PTR_SIZES = {"byte": 1, "word": 2, "dword": 4, "qword": 8}
+FRAME_STORE_RE = re.compile(r"^(byte|word|dword|qword) ptr \[(?:rbp|rsp|ebp|esp)\b")
+REGS8 = {"al", "bl", "cl", "dl", "ah", "bh", "ch", "dh", "sil", "dil", "bpl", "spl"} | {
+    f"r{i}b" for i in range(8, 16)
+}
+
+
+def reg_width(name: str) -> int:
+    if name in REGS8:
+        return 1
+    if re.fullmatch(r"r(?:[abcd]x|[sd]i|[sb]p|\d+)", name):
+        return 8
+    if re.fullmatch(r"e(?:[abcd]x|[sd]i|[sb]p)|r\d+d", name):
+        return 4
+    if re.fullmatch(r"[abcd]x|[sd]i|[sb]p|r\d+w", name):
+        return 2
+    return 0
+
+
+def _parse_imm(s: str) -> int | None:
+    try:
+        return int(s, 0)
+    except ValueError:
+        return None
+
+
+def is_printable(b: int) -> bool:
+    return 0x20 <= b <= 0x7E
