@@ -122,3 +122,18 @@ class Analysis:
 
     def _code_sections(self):
         return [s for s in self.binary.exec_sections() if not s.name.startswith(".plt")]
+
+    def _sweep(self, code: bytes, va: int):
+        """Linear sweep that resynchronises after undecodable bytes."""
+        pos = 0
+        while pos < len(code):
+            last = None
+            for insn in self.md.disasm_lite(code[pos:], va + pos):
+                last = insn
+                yield insn
+            if last is None:
+                pos += 1
+            else:
+                pos = last[0] + last[1] - va
+                if pos < len(code):
+                    pos += 1  # skip the byte capstone refused
