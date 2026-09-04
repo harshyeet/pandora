@@ -61,3 +61,34 @@ def _parse_imm(s: str) -> int | None:
 
 def is_printable(b: int) -> bool:
     return 0x20 <= b <= 0x7E
+
+
+@dataclass
+class Function:
+    va: int
+    end: int
+    name: str | None = None
+    # code features
+    n_insns: int = 0
+    calls: int = 0
+    back_edges: list[tuple[int, int]] = field(default_factory=list)
+    stack_imm_stores: int = 0
+    stack_imm_printable: int = 0
+    imm_blob: bytes = b""  # printable immediates in program order
+    loop_xor: int = 0
+    loop_shift: int = 0
+    loop_arith8: int = 0
+    loop_writes: int = 0
+    xrefs: list[tuple[int, int]] = field(default_factory=list)  # (callsite, insn size)
+
+    @property
+    def label(self) -> str:
+        return self.name or f"sub_{self.va:x}"
+
+    @property
+    def has_loop(self) -> bool:
+        return bool(self.back_edges)
+
+    @property
+    def stack_string_score(self) -> int:
+        return self.stack_imm_printable
