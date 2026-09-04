@@ -106,3 +106,19 @@ class Function:
         if self.n_insns > 400:
             score -= 3
         return max(score, 0.0)
+
+
+class Analysis:
+    def __init__(self, binary: Binary):
+        self.binary = binary
+        mode = CS_MODE_64 if binary.bits == 64 else CS_MODE_32
+        self.md = Cs(CS_ARCH_X86, mode)
+        self.md_detail = Cs(CS_ARCH_X86, mode)
+        self.md_detail.detail = True
+        self.functions: dict[int, Function] = {}
+        self._starts: list[int] | None = None
+
+    # ------------------------------------------------------------------ discovery
+
+    def _code_sections(self):
+        return [s for s in self.binary.exec_sections() if not s.name.startswith(".plt")]
