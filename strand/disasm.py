@@ -92,3 +92,17 @@ class Function:
     @property
     def stack_string_score(self) -> int:
         return self.stack_imm_printable
+
+    @property
+    def decoder_score(self) -> float:
+        if not self.has_loop or self.loop_writes == 0:
+            return 0.0
+        transform = 2.0 * self.loop_xor + 1.0 * self.loop_shift + 1.0 * self.loop_arith8
+        if transform == 0:
+            return 0.0
+        score = transform + 1.5 * min(self.loop_writes, 4)
+        score += 0.75 * min(len(self.xrefs), 6)
+        score -= 1.0 * self.calls
+        if self.n_insns > 400:
+            score -= 3
+        return max(score, 0.0)
