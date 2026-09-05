@@ -181,3 +181,26 @@ class Analysis:
                     fn.stack_imm_printable += printable
                     blob += raw.rstrip(b"\x00")
         fn.imm_blob = bytes(blob)
+
+        if not fn.back_edges:
+            return
+        ranges = [(tgt, src) for src, tgt in fn.back_edges]
+        for addr, _size, m, op in insns:
+            if not any(lo <= addr <= hi for lo, hi in ranges):
+                continue
+            ops = op.split(", ")
+            dst = ops[0]
+            if m in XOR_OPS and len(ops) == 2:
+                if ops[0] != ops[1]:
+                    fn.loop_xor += 1
+            elif m in SHIFT_OPS:
+                fn.loop_shift += 1
+            elif m in ARITH_OPS and (dst in REGS8 or dst.startswith("byte ptr")):
+                fn.loop_arith8 += 1
+            if "[" in dst and (m in STORE_OPS or m in XOR_OPS or m in ARITH_OPS):
+                small = dst.startswith(("byte ptr", "word ptr"))
+                vector = m.startswith(("movdq", "movup", "movap", "vmov"))
+                if small or vector:
+                    fn.loop_writes += 1
+                    if m in XOR_OPS:
+                        fn.loop_xor += 1  # in-place xor [mem], reg
