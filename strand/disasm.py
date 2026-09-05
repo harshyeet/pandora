@@ -259,3 +259,14 @@ class Analysis:
                 break
             i -= 1
         return None
+
+    def stack_string_candidates(self, threshold: int = 6) -> list[Function]:
+        return sorted(
+            (f for f in self.functions.values() if f.stack_string_score >= threshold),
+            key=lambda f: -f.stack_string_score,
+        )
+
+    def decoder_candidates(self, limit: int = 25, threshold: float = 4.0) -> list[Function]:
+        cands = [f for f in self.functions.values() if f.decoder_score >= threshold]
+        cands.sort(key=lambda f: -f.decoder_score)
+        return cands[:limit]
