@@ -137,3 +137,9 @@ class Analysis:
                 pos = last[0] + last[1] - va
                 if pos < len(code):
                     pos += 1  # skip the byte capstone refused
+
+    # ------------------------------------------------------------------ features
+
+    def disasm(self, fn: Function):
+        code = self.binary.read_va(fn.va, fn.end - fn.va)
+        return list(self.md_detail.disasm(code, fn.va))
