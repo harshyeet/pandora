@@ -244,3 +244,18 @@ class Analysis:
                     fn.loop_writes += 1
                     if m in XOR_OPS:
                         fn.loop_xor += 1  # in-place xor [mem], reg
+
+    # ------------------------------------------------------------------ queries
+
+    def function_containing(self, va: int) -> Function | None:
+        if self._starts is None:
+            self._starts = sorted(self.functions)
+        i = bisect.bisect_right(self._starts, va) - 1
+        while i >= 0:
+            fn = self.functions[self._starts[i]]
+            if fn.va <= va < fn.end:
+                return fn
+            if va - fn.va > MAX_FUNC_SIZE:
+                break
+            i -= 1
+        return None
