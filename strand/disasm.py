@@ -143,3 +143,41 @@ class Analysis:
     def disasm(self, fn: Function):
         code = self.binary.read_va(fn.va, fn.end - fn.va)
         return list(self.md_detail.disasm(code, fn.va))
+
+    def _features(self, fn: Function) -> None:
+        # disasm_lite + operand-string parsing is several times faster than
+        # capstone's detail mode, which matters on multi-megabyte binaries.
+        code = self.binary.read_va(fn.va, fn.end - fn.va)
+        insns = list(self.md.disasm_lite(code, fn.va))
+        fn.n_insns = len(insns)
+        blob = bytearray()
+        for addr, _size, m, op in insns:
+            if m == "call":
+                fn.calls += 1
+            elif m in JUMPS and HEX_RE.match(op):
+                tgt = int(op, 16)
+                if fn.va <= tgt <= addr:
+                    fn.back_edges.append((addr, tgt))
+            elif m in ("mov", "movabs"):
+                # immediates written to the frame (stack strings), or loaded into a
+                # register first with movabs/mov reg, imm (common at -O2)
+                dst, _, src = op.rpartition(", ")
+                imm = _parse_imm(src)
+                if imm is None:
+                    continue
+                fm = FRAME_STORE_RE.match(dst)
+                if fm:
+                    width = PTR_SIZES[fm.group(1)]
+                else:
+                    width = reg_width(dst)
+                    if width < 4:
+                        continue
+                raw = (imm & ((1 << (8 * width)) - 1)).to_bytes(width, "little")
+                printable = sum(1 for c in raw if is_printable(c))
+                # require the immediate to look like text, not a constant
+                if printable and (width == 1 or printable >= max(2, width // 2)):
+                    if fm:
+                        fn.stack_imm_stores += 1
+                    fn.stack_imm_printable += printable
+                    blob += raw.rstrip(b"\x00")
+        fn.imm_blob = bytes(blob)
