@@ -117,6 +117,7 @@ class Analysis:
         self.md_detail.detail = True
         self.functions: dict[int, Function] = {}
         self._starts: list[int] | None = None
+        self._discover()
 
     # ------------------------------------------------------------------ discovery
 
@@ -137,6 +138,35 @@ class Analysis:
                 pos = last[0] + last[1] - va
                 if pos < len(code):
                     pos += 1  # skip the byte capstone refused
+
+    def _discover(self) -> None:
+        b = self.binary
+        code_secs = self._code_sections()
+
+        def in_code(va: int):
+            return next((s for s in code_secs if s.contains_va(va)), None)
+
+        starts: dict[int, tuple[str | None, int]] = {}
+        for va, (name, size) in b.symbols.items():
+            if in_code(va):
+                starts[va] = (name, size)
+        if in_code(b.entry) and b.entry not in starts:
+            starts[b.entry] = (None, 0)
+
+        ordered = sorted(starts)
+        for i, va in enumerate(ordered):
+            name, size = starts[va]
+            sec = in_code(va)
+            limit = sec.va + sec.file_size
+            if size:
+                end = va + size
+            else:
+                nxt = ordered[i + 1] if i + 1 < len(ordered) else limit
+                end = min(nxt, limit, va + MAX_FUNC_SIZE)
+            fn = Function(va=va, end=min(end, limit), name=name)
+            self.functions[va] = fn
+        for fn in self.functions.values():
+            self._features(fn)
 
     # ------------------------------------------------------------------ features
 
