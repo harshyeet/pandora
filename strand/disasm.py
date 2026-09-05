@@ -153,6 +153,15 @@ class Analysis:
         if in_code(b.entry) and b.entry not in starts:
             starts[b.entry] = (None, 0)
 
+        xrefs: dict[int, list[tuple[int, int]]] = {}
+        for sec in code_secs:
+            for addr, size, mnem, op in self._sweep(b.section_bytes(sec), sec.va):
+                if mnem == "call" and HEX_RE.match(op):
+                    tgt = int(op, 16)
+                    xrefs.setdefault(tgt, []).append((addr, size))
+                    if in_code(tgt) and tgt not in starts:
+                        starts[tgt] = (None, 0)
+
         ordered = sorted(starts)
         for i, va in enumerate(ordered):
             name, size = starts[va]
@@ -164,6 +173,7 @@ class Analysis:
                 nxt = ordered[i + 1] if i + 1 < len(ordered) else limit
                 end = min(nxt, limit, va + MAX_FUNC_SIZE)
             fn = Function(va=va, end=min(end, limit), name=name)
+            fn.xrefs = xrefs.get(va, [])
             self.functions[va] = fn
         for fn in self.functions.values():
             self._features(fn)
