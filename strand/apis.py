@@ -75,3 +75,62 @@ def _strdup(e):
     p = e.alloc(len(s))
     e.write(p, s)
     return p
+
+
+def _arg_alloc(index: int) -> Handler:
+    return lambda e: e.alloc(e.arg(index))
+
+
+def _const(value: int) -> Handler:
+    return lambda e: value
+
+
+HANDLERS: dict[str, Handler] = {
+    # C runtime
+    "malloc": _malloc,
+    "calloc": _calloc,
+    "realloc": _realloc,
+    "free": _const(0),
+    "memcpy": _memcpy,
+    "memmove": _memcpy,
+    "__memcpy_chk": _memcpy,
+    "__memmove_chk": _memcpy,
+    "memset": _memset,
+    "__memset_chk": _memset,
+    "strlen": _strlen,
+    "wcslen": _wcslen,
+    "strcpy": _strcpy,
+    "__strcpy_chk": _strcpy,
+    "strncpy": _strncpy,
+    "strcat": _strcat,
+    "strdup": _strdup,
+    "_strdup": _strdup,
+    "__strdup": _strdup,
+    "_Znwm": _malloc,
+    "_Znam": _malloc,
+    "_Znwj": _malloc,
+    "_Znaj": _malloc,
+    "??2@YAPEAX_K@Z": _malloc,
+    "??_U@YAPEAX_K@Z": _malloc,
+    # Win32
+    "GetProcessHeap": _const(0x0BAD0000),
+    "HeapAlloc": _arg_alloc(2),
+    "HeapFree": _const(1),
+    "VirtualAlloc": _arg_alloc(1),
+    "VirtualFree": _const(1),
+    "LocalAlloc": _arg_alloc(1),
+    "GlobalAlloc": _arg_alloc(1),
+    "LocalFree": _const(0),
+    "GlobalFree": _const(0),
+    "RtlMoveMemory": _memcpy,
+    "RtlCopyMemory": _memcpy,
+    "lstrlenA": _strlen,
+    "lstrlenW": _wcslen,
+    "lstrcpyA": _strcpy,
+    "lstrcatA": _strcat,
+    "GetModuleHandleA": lambda e: e.binary.image_base,
+    "GetModuleHandleW": lambda e: e.binary.image_base,
+    "LoadLibraryA": _const(0x0BAD1000),
+    "LoadLibraryW": _const(0x0BAD1000),
+    "GetLastError": _const(0),
+}
