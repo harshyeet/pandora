@@ -162,3 +162,10 @@ STDCALL_ARGS: dict[str, int] = {
     "MultiByteToWideChar": 6,
     "WideCharToMultiByte": 8,
 }
+
+
+def lookup(name: str) -> Handler | None:
+    if name in HANDLERS:
+        return HANDLERS[name]
+    base = name.split("@")[0]  # strip ELF symbol versions such as memcpy@GLIBC_2.14
+    return HANDLERS.get(base) or HANDLERS.get(base.lstrip("_"))
