@@ -61,3 +61,17 @@ def _strncpy(e):
     s = e.read_cstr(src, limit=n)
     e.write(dst, (s + b"\x00" * n)[:n])
     return dst
+
+
+def _strcat(e):
+    dst = e.arg(0)
+    cur = e.read_cstr(dst)
+    e.write(dst + len(cur), e.read_cstr(e.arg(1)) + b"\x00")
+    return dst
+
+
+def _strdup(e):
+    s = e.read_cstr(e.arg(0)) + b"\x00"
+    p = e.alloc(len(s))
+    e.write(p, s)
+    return p
