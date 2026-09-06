@@ -26,3 +26,17 @@ def _realloc(e):
     if old:
         e.write(new, e.read(old, min(size, 0x10000)))
     return new
+
+
+def _memcpy(e):
+    dst, src, n = e.arg(0), e.arg(1), e.arg(2)
+    if n and n < 0x1000000:
+        e.write(dst, e.read(src, n))
+    return dst
+
+
+def _memset(e):
+    dst, c, n = e.arg(0), e.arg(1), e.arg(2)
+    if n and n < 0x1000000:
+        e.write(dst, bytes([c & 0xFF]) * n)
+    return dst
