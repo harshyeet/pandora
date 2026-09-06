@@ -40,3 +40,24 @@ def _memset(e):
     if n and n < 0x1000000:
         e.write(dst, bytes([c & 0xFF]) * n)
     return dst
+
+
+def _strlen(e):
+    return len(e.read_cstr(e.arg(0)))
+
+
+def _wcslen(e):
+    return len(e.read_wstr(e.arg(0))) // 2
+
+
+def _strcpy(e):
+    dst, src = e.arg(0), e.arg(1)
+    e.write(dst, e.read_cstr(e.arg(1)) + b"\x00")
+    return dst
+
+
+def _strncpy(e):
+    dst, src, n = e.arg(0), e.arg(1), e.arg(2)
+    s = e.read_cstr(src, limit=n)
+    e.write(dst, (s + b"\x00" * n)[:n])
+    return dst
