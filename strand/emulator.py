@@ -169,6 +169,16 @@ class Emulator:
         except UcError:
             log.debug("could not write %d bytes at %#x", len(data), va)
 
+    def reset(self) -> None:
+        uc = self.uc
+        for lo, blob in self._restore:
+            uc.mem_write(lo, blob)
+        uc.mem_write(STACK_TOP - STACK_RESET, b"\x00" * STACK_RESET)
+        uc.mem_write(0, b"\x00" * NULL_SIZE)
+        if self._heap_next > HEAP_BASE:
+            uc.mem_write(HEAP_BASE, b"\x00" * (self._heap_next - HEAP_BASE))
+        self._heap_next = HEAP_BASE
+
 
 def _runs(pages: list[int]):
     """Group sorted page addresses into contiguous (lo, hi) ranges."""
