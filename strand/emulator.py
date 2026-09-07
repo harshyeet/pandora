@@ -81,6 +81,34 @@ class RunResult:
     api_calls: list[str] = field(default_factory=list)
 
 
+class Emulator:
+    def __init__(self, binary: Binary, function_starts: Iterable[int]):
+        self.binary = binary
+        self.bits = binary.bits
+        self.function_starts = set(function_starts)
+        self.uc = Uc(UC_ARCH_X86, UC_MODE_64 if self.bits == 64 else UC_MODE_32)
+        if self.bits == 64:
+            self.SP, self.IP, self.AX, self.BP = X.UC_X86_REG_RSP, X.UC_X86_REG_RIP, X.UC_X86_REG_RAX, X.UC_X86_REG_RBP
+        else:
+            self.SP, self.IP, self.AX, self.BP = X.UC_X86_REG_ESP, X.UC_X86_REG_EIP, X.UC_X86_REG_EAX, X.UC_X86_REG_EBP
+        self.ptr = self.bits // 8
+        self.mask = (1 << self.bits) - 1
+
+        self._restore: list[tuple[int, bytes]] = []
+        self._watched: set[int] = set()
+        self._write_hook = None
+        self._thunks: dict[int, str] = {}
+        self._heap_next = HEAP_BASE
+
+        # per-run state
+        self.root = 0
+        self.step_into: Callable[[int], bool] = lambda va: False
+        self.on_block: Callable[["Emulator", int], None] | None = None
+        self.on_skip: Callable[["Emulator", int], None] | None = None
+        self.on_write: Callable[["Emulator", int, int], None] | None = None
+        self.result = RunResult(0)
+
+
 def _runs(pages: list[int]):
     """Group sorted page addresses into contiguous (lo, hi) ranges."""
     if not pages:
