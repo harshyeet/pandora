@@ -108,6 +108,57 @@ class Emulator:
         self.on_write: Callable[["Emulator", int, int], None] | None = None
         self.result = RunResult(0)
 
+        self._map()
+
+    # ------------------------------------------------------------------ mapping
+
+    def _map(self) -> None:
+        uc = self.uc
+        reserved = [
+            (0, NULL_SIZE),
+            (HEAP_BASE, HEAP_BASE + HEAP_SIZE),
+            (THUNK_BASE, THUNK_BASE + THUNK_SIZE),
+            (SENTINEL, SENTINEL + PAGE),
+            (STACK_BASE, STACK_TOP),
+        ]
+        for lo, hi in reserved:
+            uc.mem_map(lo, hi - lo, UC_PROT_ALL)
+
+        pages: set[int] = set()
+        for seg in self.binary.segments:
+            for p in range(page_down(seg.va), page_up(seg.va + seg.size), PAGE):
+                if any(lo <= p < hi for lo, hi in reserved):
+                    log.warning("segment page %#x collides with emulator layout; skipped", p)
+                    continue
+                pages.add(p)
+        for lo, hi in _runs(sorted(pages)):
+            uc.mem_map(lo, hi - lo, UC_PROT_ALL)
+        for seg in self.binary.segments:
+            if seg.data:
+                self._safe_write(seg.va, seg.data)
+        for va, data in self.binary.patches:
+            self._safe_write(va, data)
+
+        uc.mem_write(SENTINEL, b"\xc3")
+
+        # Pristine copies of everything a run may legitimately change. Code is
+        # mapped writable too, but self-modifying code is out of scope.
+        writable: set[int] = set()
+        for sec in self.binary.sections:
+            if sec.writable:
+                writable.update(p for p in range(page_down(sec.va), page_up(sec.va + sec.size), PAGE)
+                                if p in pages)
+        if self.binary.fmt == "raw":
+            writable |= pages
+        for lo, hi in _runs(sorted(writable)):
+            self._restore.append((lo, bytes(uc.mem_read(lo, hi - lo))))
+
+    def _safe_write(self, va: int, data: bytes) -> None:
+        try:
+            self.uc.mem_write(va, data)
+        except UcError:
+            log.debug("could not write %d bytes at %#x", len(data), va)
+
 
 def _runs(pages: list[int]):
     """Group sorted page addresses into contiguous (lo, hi) ranges."""
