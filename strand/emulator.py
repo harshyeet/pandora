@@ -69,3 +69,13 @@ def page_down(x: int) -> int:
 
 def page_up(x: int) -> int:
     return (x + PAGE - 1) & ~(PAGE - 1)
+
+
+@dataclass
+class RunResult:
+    start: int
+    stopped_at: int = 0
+    error: str | None = None
+    completed: bool = False
+    skipped_calls: int = 0
+    api_calls: list[str] = field(default_factory=list)
