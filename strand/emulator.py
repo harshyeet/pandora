@@ -54,3 +54,18 @@ STACK_SIZE = 0x00100000
 STACK_TOP = STACK_BASE + STACK_SIZE
 STACK_START = STACK_TOP - 0x2000  # leave room above for caller-pushed arguments
 STACK_RESET = 0x40000  # bytes below STACK_TOP zeroed between runs
+
+GPR64 = [X.UC_X86_REG_RAX, X.UC_X86_REG_RBX, X.UC_X86_REG_RCX, X.UC_X86_REG_RDX,
+         X.UC_X86_REG_RSI, X.UC_X86_REG_RDI, X.UC_X86_REG_R8, X.UC_X86_REG_R9,
+         X.UC_X86_REG_R10, X.UC_X86_REG_R11, X.UC_X86_REG_R12, X.UC_X86_REG_R13,
+         X.UC_X86_REG_R14, X.UC_X86_REG_R15]
+GPR32 = [X.UC_X86_REG_EAX, X.UC_X86_REG_EBX, X.UC_X86_REG_ECX, X.UC_X86_REG_EDX,
+         X.UC_X86_REG_ESI, X.UC_X86_REG_EDI]
+
+
+def page_down(x: int) -> int:
+    return x & ~(PAGE - 1)
+
+
+def page_up(x: int) -> int:
+    return (x + PAGE - 1) & ~(PAGE - 1)
