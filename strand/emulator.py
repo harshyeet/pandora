@@ -139,6 +139,16 @@ class Emulator:
         for va, data in self.binary.patches:
             self._safe_write(va, data)
 
+        # import slots -> thunks
+        for i, (slot, name) in enumerate(sorted(self.binary.imports.items())):
+            thunk = THUNK_BASE + i * 16
+            if thunk >= THUNK_BASE + THUNK_SIZE:
+                break
+            self._thunks[thunk] = name
+            nargs = apis.STDCALL_ARGS.get(name) if self.binary.fmt == "pe" and self.bits == 32 else None
+            body = b"\xc3" if not nargs else b"\xc2" + (nargs * 4).to_bytes(2, "little")
+            uc.mem_write(thunk, body)
+            self._safe_write(slot, thunk.to_bytes(self.ptr, "little"))
         uc.mem_write(SENTINEL, b"\xc3")
 
         # Pristine copies of everything a run may legitimately change. Code is
