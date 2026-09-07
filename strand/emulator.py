@@ -79,3 +79,16 @@ class RunResult:
     completed: bool = False
     skipped_calls: int = 0
     api_calls: list[str] = field(default_factory=list)
+
+
+def _runs(pages: list[int]):
+    """Group sorted page addresses into contiguous (lo, hi) ranges."""
+    if not pages:
+        return
+    lo = prev = pages[0]
+    for p in pages[1:]:
+        if p != prev + PAGE:
+            yield lo, prev + PAGE
+            lo = p
+        prev = p
+    yield lo, prev + PAGE
