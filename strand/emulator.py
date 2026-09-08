@@ -188,6 +188,31 @@ class Emulator:
     def sp(self) -> int:
         return self.uc.reg_read(self.SP)
 
+    def read(self, va: int, n: int) -> bytes:
+        try:
+            return bytes(self.uc.mem_read(va, n))
+        except UcError:
+            # read as much as is mapped
+            out = bytearray()
+            a = va
+            while a < va + n:
+                chunk = min(PAGE - (a % PAGE), va + n - a)
+                try:
+                    out += self.uc.mem_read(a, chunk)
+                except UcError:
+                    break
+                a += chunk
+            return bytes(out)
+
+    def write(self, va: int, data: bytes) -> None:
+        """Write on behalf of an API stub (Unicorn hooks do not see these)."""
+        self._safe_write(va, data)
+        if self.on_write:
+            self.on_write(self, va, len(data))
+
+    def read_ptr(self, va: int) -> int:
+        return int.from_bytes(self.read(va, self.ptr).ljust(self.ptr, b"\0"), "little")
+
 
 def _runs(pages: list[int]):
     """Group sorted page addresses into contiguous (lo, hi) ranges."""
