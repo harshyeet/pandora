@@ -213,6 +213,28 @@ class Emulator:
     def read_ptr(self, va: int) -> int:
         return int.from_bytes(self.read(va, self.ptr).ljust(self.ptr, b"\0"), "little")
 
+    def read_cstr(self, va: int, limit: int = 0x10000) -> bytes:
+        out = bytearray()
+        while len(out) < limit:
+            chunk = self.read(va + len(out), min(256, limit - len(out)))
+            if not chunk:
+                break
+            nul = chunk.find(b"\x00")
+            if nul >= 0:
+                out += chunk[:nul]
+                break
+            out += chunk
+        return bytes(out)
+
+    def read_wstr(self, va: int, limit: int = 0x10000) -> bytes:
+        out = bytearray()
+        while len(out) < limit:
+            c = self.read(va + len(out), 2)
+            if len(c) < 2 or c == b"\x00\x00":
+                break
+            out += c
+        return bytes(out)
+
 
 def _runs(pages: list[int]):
     """Group sorted page addresses into contiguous (lo, hi) ranges."""
