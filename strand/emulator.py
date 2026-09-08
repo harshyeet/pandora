@@ -179,6 +179,15 @@ class Emulator:
             uc.mem_write(HEAP_BASE, b"\x00" * (self._heap_next - HEAP_BASE))
         self._heap_next = HEAP_BASE
 
+    # ------------------------------------------------------------------ helpers
+
+    def reg(self, r: int) -> int:
+        return self.uc.reg_read(r)
+
+    @property
+    def sp(self) -> int:
+        return self.uc.reg_read(self.SP)
+
 
 def _runs(pages: list[int]):
     """Group sorted page addresses into contiguous (lo, hi) ranges."""
