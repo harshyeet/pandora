@@ -235,6 +235,14 @@ class Emulator:
             out += c
         return bytes(out)
 
+    def alloc(self, size: int) -> int:
+        size = max(16, min(size, 0x100000))
+        p = self._heap_next
+        if p + size > HEAP_BASE + HEAP_SIZE:
+            return 0
+        self._heap_next = (p + size + 15) & ~15
+        return p
+
 
 def _runs(pages: list[int]):
     """Group sorted page addresses into contiguous (lo, hi) ranges."""
