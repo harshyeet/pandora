@@ -243,6 +243,21 @@ class Emulator:
         self._heap_next = (p + size + 15) & ~15
         return p
 
+    def arg(self, i: int) -> int:
+        """Argument *i* at a thunk entry (stack pointer points at the return address)."""
+        abi = self.binary.abi
+        if abi == "sysv":
+            regs = [X.UC_X86_REG_RDI, X.UC_X86_REG_RSI, X.UC_X86_REG_RDX, X.UC_X86_REG_RCX, X.UC_X86_REG_R8, X.UC_X86_REG_R9]
+            if i < 6:
+                return self.reg(regs[i])
+            return self.read_ptr(self.sp + 8 + 8 * (i - 6))
+        if abi == "ms":
+            regs = [X.UC_X86_REG_RCX, X.UC_X86_REG_RDX, X.UC_X86_REG_R8, X.UC_X86_REG_R9]
+            if i < 4:
+                return self.reg(regs[i])
+            return self.read_ptr(self.sp + 0x28 + 8 * (i - 4))
+        return self.read_ptr(self.sp + 4 + 4 * i)
+
 
 def _runs(pages: list[int]):
     """Group sorted page addresses into contiguous (lo, hi) ranges."""
