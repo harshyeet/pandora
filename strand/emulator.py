@@ -258,6 +258,13 @@ class Emulator:
             return self.read_ptr(self.sp + 0x28 + 8 * (i - 4))
         return self.read_ptr(self.sp + 4 + 4 * i)
 
+    def _simulate_return(self, value: int) -> None:
+        sp = self.sp
+        ret = self.read_ptr(sp)
+        self.uc.reg_write(self.SP, sp + self.ptr)
+        self.uc.reg_write(self.AX, value & self.mask)
+        self.uc.reg_write(self.IP, ret)
+
 
 def _runs(pages: list[int]):
     """Group sorted page addresses into contiguous (lo, hi) ranges."""
