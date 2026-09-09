@@ -111,6 +111,7 @@ class Emulator:
         self._map()
         for va in self.function_starts:
             self.uc.hook_add(UC_HOOK_BLOCK, self._hook_function, begin=va, end=va)
+        self.uc.hook_add(UC_HOOK_CODE, self._hook_thunk, begin=THUNK_BASE, end=THUNK_BASE + THUNK_SIZE - 1)
 
     # ------------------------------------------------------------------ mapping
 
@@ -285,6 +286,22 @@ class Emulator:
                 self.on_skip(self, address)
             self.result.skipped_calls += 1
             self._simulate_return(0)
+
+    def _hook_thunk(self, uc, address, size, ud):
+        name = self._thunks.get(address)
+        if name is None:
+            return
+        self.result.api_calls.append(name)
+        if self.on_skip:
+            self.on_skip(self, address)
+        handler = apis.lookup(name)
+        value = 0
+        if handler is not None:
+            try:
+                value = handler(self)
+            except Exception as e:  # a broken stub must never kill the run
+                log.debug("api %s failed: %s", name, e)
+        self.uc.reg_write(self.AX, value & self.mask)
 
 
 def _runs(pages: list[int]):
