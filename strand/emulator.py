@@ -325,6 +325,47 @@ class Emulator:
         if added:
             self.uc.ctl_flush_tb()
 
+    def run(
+        self,
+        start: int,
+        *,
+        max_insns: int = 200_000,
+        timeout_ms: int = 2000,
+        step_into: Callable[[int], bool] | None = None,
+        on_block=None,
+        on_skip=None,
+        on_write=None,
+        watch: Iterable[int] = (),
+    ) -> RunResult:
+        """Emulate from *start* until it returns, faults, or exhausts its budget.
+
+        ``on_block`` fires at function starts and at every address in *watch*;
+        ``on_skip`` fires whenever a call is skipped or an import is invoked;
+        ``on_write`` (if given) fires on every memory write.
+        """
+        self.reset()
+        self.root = start
+        self.step_into = step_into or (lambda va: False)
+        self.on_block, self.on_skip, self.on_write = on_block, on_skip, on_write
+        self.result = RunResult(start)
+
+        self._install(watch, need_write=on_write is not None)
+
+        for r in GPR64 if self.bits == 64 else GPR32:
+            self.uc.reg_write(r, 0)
+        sp = STACK_START - self.ptr
+        self.uc.mem_write(sp, SENTINEL.to_bytes(self.ptr, "little"))
+        self.uc.reg_write(self.SP, sp)
+        self.uc.reg_write(self.BP, STACK_START)
+        try:
+            self.uc.emu_start(start, SENTINEL, timeout=timeout_ms * 1000, count=max_insns)
+        except UcError as e:
+            self.result.error = str(e)
+        self.result.stopped_at = self.uc.reg_read(self.IP)
+        self.result.completed = self.result.stopped_at == SENTINEL
+        self.on_block = self.on_skip = self.on_write = None
+        return self.result
+
 
 def _runs(pages: list[int]):
     """Group sorted page addresses into contiguous (lo, hi) ranges."""
