@@ -303,6 +303,28 @@ class Emulator:
                 log.debug("api %s failed: %s", name, e)
         self.uc.reg_write(self.AX, value & self.mask)
 
+    # ------------------------------------------------------------------ running
+
+    def _install(self, watch: Iterable[int], need_write: bool) -> None:
+        """Add hooks lazily and keep them for the emulator's lifetime.
+
+        Unicorn decides which hooks apply to a block when it translates that
+        block, and caches translations across runs: a hook added later would
+        silently miss already-translated code. So hooks are only ever added,
+        and the translation cache is flushed whenever that happens. Their
+        callbacks are no-ops while no run has asked for them.
+        """
+        new = set(watch) - self._watched - self.function_starts
+        for a in new:
+            self.uc.hook_add(UC_HOOK_BLOCK, self._hook_watch, begin=a, end=a)
+        self._watched |= new
+        added = bool(new)
+        if need_write and self._write_hook is None:
+            self._write_hook = self.uc.hook_add(UC_HOOK_MEM_WRITE, self._hook_write)
+            added = True
+        if added:
+            self.uc.ctl_flush_tb()
+
 
 def _runs(pages: list[int]):
     """Group sorted page addresses into contiguous (lo, hi) ranges."""
