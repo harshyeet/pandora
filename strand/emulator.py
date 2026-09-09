@@ -109,6 +109,8 @@ class Emulator:
         self.result = RunResult(0)
 
         self._map()
+        for va in self.function_starts:
+            self.uc.hook_add(UC_HOOK_BLOCK, self._hook_function, begin=va, end=va)
 
     # ------------------------------------------------------------------ mapping
 
@@ -274,6 +276,15 @@ class Emulator:
     def _hook_watch(self, uc, address, size, ud):
         if self.on_block:
             self.on_block(self, address)
+
+    def _hook_function(self, uc, address, size, ud):
+        if self.on_block:
+            self.on_block(self, address)
+        if address != self.root and not self.step_into(address):
+            if self.on_skip:
+                self.on_skip(self, address)
+            self.result.skipped_calls += 1
+            self._simulate_return(0)
 
 
 def _runs(pages: list[int]):
