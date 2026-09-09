@@ -265,6 +265,16 @@ class Emulator:
         self.uc.reg_write(self.AX, value & self.mask)
         self.uc.reg_write(self.IP, ret)
 
+    # ------------------------------------------------------------------ hooks
+
+    def _hook_write(self, uc, access, address, size, value, ud):
+        if self.on_write:
+            self.on_write(self, address, size)
+
+    def _hook_watch(self, uc, address, size, ud):
+        if self.on_block:
+            self.on_block(self, address)
+
 
 def _runs(pages: list[int]):
     """Group sorted page addresses into contiguous (lo, hi) ranges."""
