@@ -34,3 +34,43 @@ def _built_from_immediates(value: str, blob: bytes) -> bool:
     have = Counter(blob)
     covered = sum(min(n, have[c]) for c, n in need.items())
     return covered >= 0.9 * sum(need.values())
+
+
+def extract_stack_strings(analysis, emu: Emulator, known: set[str], min_len: int = 4,
+                          max_insns: int = 200_000, all_functions: bool = False) -> list[StringHit]:
+    funcs = list(analysis.functions.values()) if all_functions else analysis.stack_string_candidates()
+    out: list[StringHit] = []
+    seen_global: set[str] = set()
+
+    for fn in funcs:
+        found: dict[tuple[str, str], int] = {}
+        state = {"low": STACK_START, "snaps": 0, "seen": set()}
+
+        def snapshot(e: Emulator, lo: int) -> None:
+            if state["snaps"] >= MAX_SNAPSHOTS:
+                return
+            data = e.read(lo, STACK_START - lo)
+            digest = hash(data)
+            if digest in state["seen"]:
+                return  # e.g. a loop calling out with an unchanged frame
+            state["seen"].add(digest)
+            state["snaps"] += 1
+            for off, value, enc in extract(data, min_len):
+                found.setdefault((value, enc), lo + off)
+        res = emu.run(fn.va, max_insns=max_insns, on_skip=on_skip)
+        # final snapshot after return: the frame is gone from sp's point of view
+        # but its bytes are still there; leaf functions never called out, so
+        # fall back to a fixed window
+        depth = max(STACK_START - state["low"], LEAF_WINDOW) + RED_ZONE
+        snapshot(emu, max(STACK_BASE, STACK_START - min(depth, MAX_WINDOW)))
+        if res.error:
+            log.debug("stack emu %s stopped: %s at %#x", fn.label, res.error, res.stopped_at)
+
+        values = list(found)
+        for (value, enc), va in found.items():
+            if value in known or value in seen_global:
+                continue
+            kind = "stack" if _built_from_immediates(value, fn.imm_blob) else "tight"
+            seen_global.add(value)
+            out.append(StringHit(value=value, kind=kind, encoding=enc, va=va, function=fn.va))
+    return out
