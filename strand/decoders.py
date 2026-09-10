@@ -46,3 +46,35 @@ def _merge(writes: list[tuple[int, int]], gap: int = 1) -> list[tuple[int, int]]
         else:
             merged.append([lo, hi])
     return [(lo, hi) for lo, hi in merged]
+
+
+class DecoderRunner:
+    def __init__(self, analysis, emu: Emulator, min_len: int, max_insns: int):
+        self.analysis = analysis
+        self.emu = emu
+        self.min_len = min_len
+        self.max_insns = max_insns
+        self.results: list[StringHit] = []
+
+    def _strings_from(self, cap: Capture, decoder: int, callsite: int) -> None:
+        emu = self.emu
+        spans = []
+        for lo, hi in _merge(cap.writes):
+            hi = min(hi, lo + 0x10000)
+            spans.append((lo, emu.read(lo, hi - lo)))
+        total = sum(len(d) for _, d in spans)
+        if not total:
+            return
+        # A string decoder writes text (plus NULs); a hash, cipher or compressor
+        # writes noise. Score the whole invocation, not each string, so random
+        # output cannot leak through as short "strings".
+        texty = sum(sum(1 for c in d if 0x20 <= c <= 0x7E or c in (0, 9, 10, 13)) for _, d in spans)
+        noisy = texty / total < TEXT_RATIO
+        for lo, data in spans:
+            for off, value, enc in extract(data, self.min_len):
+                if noisy and not (set(tags_for(value)) & STRONG_TAGS):
+                    continue
+                self.results.append(
+                    StringHit(value=value, kind="decoded", encoding=enc, va=lo + off,
+                              function=decoder, callsite=callsite)
+                )
