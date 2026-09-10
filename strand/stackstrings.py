@@ -57,6 +57,14 @@ def extract_stack_strings(analysis, emu: Emulator, known: set[str], min_len: int
             state["snaps"] += 1
             for off, value, enc in extract(data, min_len):
                 found.setdefault((value, enc), lo + off)
+
+        def on_skip(e: Emulator, addr: int) -> None:
+            # at a call boundary the stack pointer sits just below the caller's frame
+            sp = e.sp
+            if STACK_BASE <= sp < STACK_START:
+                state["low"] = min(state["low"], sp)
+                snapshot(e, max(STACK_BASE, sp - RED_ZONE))
+
         res = emu.run(fn.va, max_insns=max_insns, on_skip=on_skip)
         # final snapshot after return: the frame is gone from sp's point of view
         # but its bytes are still there; leaf functions never called out, so
