@@ -78,6 +78,9 @@ def extract_stack_strings(analysis, emu: Emulator, known: set[str], min_len: int
         for (value, enc), va in found.items():
             if value in known or value in seen_global:
                 continue
+            # drop partially built copies of a longer string from the same frame
+            if any(value != other and value in other for other, _ in values):
+                continue
             kind = "stack" if _built_from_immediates(value, fn.imm_blob) else "tight"
             seen_global.add(value)
             out.append(StringHit(value=value, kind=kind, encoding=enc, va=va, function=fn.va))
