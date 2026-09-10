@@ -35,3 +35,14 @@ class Capture:
     ret: int
     entry_sp: int
     writes: list[tuple[int, int]] = field(default_factory=list)
+
+
+def _merge(writes: list[tuple[int, int]], gap: int = 1) -> list[tuple[int, int]]:
+    spans = sorted((a, a + n) for a, n in writes)
+    merged: list[list[int]] = []
+    for lo, hi in spans:
+        if merged and lo <= merged[-1][1] + gap:
+            merged[-1][1] = max(merged[-1][1], hi)
+        else:
+            merged.append([lo, hi])
+    return [(lo, hi) for lo, hi in merged]
