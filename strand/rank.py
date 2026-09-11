@@ -1,0 +1,40 @@
+"""Tagging and ranking.
+
+Raw string extraction from a binary is mostly noise: section names, compiler
+junk, random byte runs that happen to be printable. ``rank`` assigns each
+string a score from two signals:
+
+* **tags**: regex-based IOC and context detectors (URLs, IPs, registry keys,
+  file paths, API names, ...), each with a weight;
+* **text quality**: how much the string looks like something a human or a
+  program would write, rather than random bytes.
+
+Strings recovered by emulation get a bonus: something that was hidden on
+purpose is interesting almost by definition.
+"""
+
+from __future__ import annotations
+
+import math
+import re
+from collections import Counter
+
+from .strings import StringHit
+
+TAGS: list[tuple[str, re.Pattern[str], float]] = [
+    ("url", re.compile(r"\b(?:https?|ftp|wss?)://[\w.-]+(?::\d+)?(?:/[^\s\"']*)?", re.I), 6.0),
+    ("ipv4", re.compile(r"\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)(?::\d{2,5})?\b"), 5.0),
+    ("email", re.compile(r"\b[\w.+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,10}\b"), 4.0),
+    ("registry", re.compile(r"\b(?:HKEY_[A-Z_]+|HKLM|HKCU|HKCR|HKU)\\|\\(?:CurrentVersion|Run|RunOnce|Policies)\\?", re.I), 5.0),
+    ("winpath", re.compile(r"\b[a-z]:\\[\w$ .-]{3,}|%(?:appdata|temp|userprofile|programdata|systemroot|windir|localappdata)%", re.I), 4.0),
+    ("unixpath", re.compile(r"(?:^|\s)/(?:etc|tmp|var|usr|home|dev|proc|bin|root|opt)/[\w./-]*"), 3.5),
+    ("pipe_mutex", re.compile(r"\\\\\.\\pipe\\|Global\\|Local\\", re.I), 4.0),
+    ("useragent", re.compile(r"Mozilla/\d|User-Agent|curl/|Wget/", re.I), 4.0),
+    ("domain", re.compile(r"\b(?:[a-z0-9-]{2,63}\.)+(?:com|net|org|io|ru|cn|info|biz|xyz|top|onion|co|me|tk|su|cc|pw)\b", re.I), 3.0),
+    ("crypto", re.compile(r"\b(?:bitcoin|monero|wallet|BEGIN (?:RSA |EC )?(?:PUBLIC|PRIVATE) KEY|ransom|decrypt|encrypt)", re.I), 4.0),
+    ("command", re.compile(r"\b(?:cmd(?:\.exe)?\s*/c|powershell|bash\s+-c|/bin/sh|schtasks|vssadmin|wmic|rundll32|regsvr32|chmod\s+\+x|crontab)\b", re.I), 4.5),
+    ("guid", re.compile(r"\{?[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\}?", re.I), 2.0),
+    ("base64", re.compile(r"^(?:[A-Za-z0-9+/]{4}){5,}(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$"), 1.5),
+    ("format", re.compile(r"%(?:\d+)?(?:l{0,2}|h)?[sdiuxXp]"), 0.5),
+    ("exe", re.compile(r"\b[\w-]+\.(?:exe|dll|sys|bat|ps1|vbs|scr|so|sh)\b", re.I), 2.5),
+]
