@@ -117,3 +117,18 @@ class DecoderRunner:
             watch=ret_to_site,  # return addresses: where each invocation ends
         )
         return done
+
+    def _backtrack_start(self, caller, callsite: int) -> int:
+        if caller is None:
+            return callsite
+        insns = self.analysis.disasm(caller)
+        idx = next((i for i, ins in enumerate(insns) if ins.address == callsite), None)
+        if idx is None:
+            return callsite
+        start = idx
+        while start > 0 and idx - start < BACKTRACK_INSNS:
+            prev = insns[start - 1].mnemonic
+            if prev in FLOW_BREAKS or prev.startswith(("j", "loop")):
+                break
+            start -= 1
+        return insns[start].address
