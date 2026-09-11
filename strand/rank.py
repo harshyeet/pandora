@@ -38,3 +38,17 @@ TAGS: list[tuple[str, re.Pattern[str], float]] = [
     ("format", re.compile(r"%(?:\d+)?(?:l{0,2}|h)?[sdiuxXp]"), 0.5),
     ("exe", re.compile(r"\b[\w-]+\.(?:exe|dll|sys|bat|ps1|vbs|scr|so|sh)\b", re.I), 2.5),
 ]
+
+WIN_API = re.compile(
+    r"^(?:Nt|Zw|Rtl|Virtual|Create|Open|Write|Read|Reg|Internet|Http|WinHttp|Crypt|Load|Get|Set|Shell|Find|Process|Thread|Heap|Wsa|WSA)"
+    r"[A-Z][A-Za-z0-9]+(?:A|W|Ex|ExA|ExW)?$"
+)
+
+NOISE = re.compile(
+    r"^(?:\.[a-z_.]+|GCC: .*|GLIBC_[\d.]+|_+[A-Za-z0-9_]*|[A-Z]{1,3}[\d]?|.*\$\$.*|"
+    r"(\w)\1{3,})$"
+)
+
+COMMON_BIGRAMS = set(
+    "th he in er an re on at en nd ti es or te of ed is it al ar st to nt ng se ha as ou io le ve co me de hi ri ro ic ne ea ra ce li ch ll be ma si om ur".split()
+)
