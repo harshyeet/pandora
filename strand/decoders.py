@@ -147,3 +147,12 @@ class DecoderRunner:
             if caller_va is None or caller_va == dec.va:
                 continue
             reached |= self._run(caller_va, dec.va, ret_to_site, stop_after_first=False)
+
+        for caller_va, sites in by_caller.items():
+            caller = self.analysis.functions.get(caller_va) if caller_va else None
+            for site in sites:
+                if site in reached:
+                    continue
+                start = self._backtrack_start(caller, site)
+                log.debug("call-site emulation of %#x from %#x", site, start)
+                self._run(start, dec.va, ret_to_site, stop_after_first=True)
