@@ -78,3 +78,42 @@ class DecoderRunner:
                     StringHit(value=value, kind="decoded", encoding=enc, va=lo + off,
                               function=decoder, callsite=callsite)
                 )
+
+    def _run(self, start: int, decoder: int, ret_to_site: dict[int, int],
+             stop_after_first: bool) -> set[int]:
+        """Emulate from *start*, capturing every invocation of *decoder*.
+
+        Returns the set of call sites whose decoder invocation completed.
+        """
+        stack: list[Capture] = []
+        done: set[int] = set()
+        emu = self.emu
+
+        def on_block(e: Emulator, addr: int) -> None:
+            if addr == decoder:
+                stack.append(Capture(ret=e.read_ptr(e.sp), entry_sp=e.sp))
+            elif stack and addr == stack[-1].ret and e.sp > stack[-1].entry_sp:
+                cap = stack.pop()
+                site = ret_to_site.get(cap.ret, cap.ret)
+                self._strings_from(cap, decoder, site)
+                done.add(site)
+                if stop_after_first and not stack:
+                    e.uc.emu_stop()
+
+        def on_write(e: Emulator, addr: int, size: int) -> None:
+            if not stack:
+                return
+            cap = stack[-1]
+            if STACK_BASE <= addr < STACK_TOP and addr < cap.entry_sp:
+                return  # the decoder's own locals
+            cap.writes.append((addr, size))
+
+        emu.run(
+            start,
+            max_insns=self.max_insns,
+            step_into=lambda va: va == decoder or bool(stack),
+            on_block=on_block,
+            on_write=on_write,
+            watch=ret_to_site,  # return addresses: where each invocation ends
+        )
+        return done
