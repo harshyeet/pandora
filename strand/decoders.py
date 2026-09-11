@@ -132,3 +132,18 @@ class DecoderRunner:
                 break
             start -= 1
         return insns[start].address
+
+    def run_decoder(self, dec) -> None:
+        if not dec.xrefs:
+            return
+        ret_to_site = {site + size: site for site, size in dec.xrefs}
+        by_caller: dict[int | None, list[int]] = {}
+        for site, _ in dec.xrefs:
+            caller = self.analysis.function_containing(site)
+            by_caller.setdefault(caller.va if caller else None, []).append(site)
+
+        reached: set[int] = set()
+        for caller_va in by_caller:
+            if caller_va is None or caller_va == dec.va:
+                continue
+            reached |= self._run(caller_va, dec.va, ret_to_site, stop_after_first=False)
