@@ -156,3 +156,21 @@ class DecoderRunner:
                 start = self._backtrack_start(caller, site)
                 log.debug("call-site emulation of %#x from %#x", site, start)
                 self._run(start, dec.va, ret_to_site, stop_after_first=True)
+
+
+def extract_decoded(analysis, emu: Emulator, known: set[str], min_len: int = 4,
+                    max_insns: int = 200_000, limit: int = 25) -> tuple[list[StringHit], list]:
+    runner = DecoderRunner(analysis, emu, min_len, max_insns)
+    decoders = analysis.decoder_candidates(limit=limit)
+    for dec in decoders:
+        log.debug("decoder candidate %s score=%.1f xrefs=%d", dec.label, dec.decoder_score, len(dec.xrefs))
+        runner.run_decoder(dec)
+
+    out: list[StringHit] = []
+    seen: set[str] = set()
+    for hit in runner.results:
+        if hit.value in known or hit.value in seen:
+            continue
+        seen.add(hit.value)
+        out.append(hit)
+    return out, decoders
