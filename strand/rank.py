@@ -52,3 +52,10 @@ NOISE = re.compile(
 COMMON_BIGRAMS = set(
     "th he in er an re on at en nd ti es or te of ed is it al ar st to nt ng se ha as ou io le ve co me de hi ri ro ic ne ea ra ce li ch ll be ma si om ur".split()
 )
+
+
+def tags_for(value: str) -> list[str]:
+    tags = [name for name, rx, _ in TAGS if rx.search(value)]
+    if WIN_API.match(value):
+        tags.append("winapi")
+    return tags
