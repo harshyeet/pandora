@@ -86,3 +86,12 @@ def text_quality(s: str) -> float:
     if n >= 8 and _entropy(s) > 4.2 and bigram < 0.05:
         q -= 0.3
     return max(0.0, min(1.0, q))
+
+
+# toolchain / loader metadata that is never interesting on its own
+METADATA = re.compile(
+    r"@@?GLIBC|@GLIBC_|^_ITM_|^__gmon_start__$|^/lib(?:64)?/ld-linux|^ld-linux|^lib[\w+-]+\.so(?:\.\d+)*$|"
+    r"^GNU$|^\.(?:text|data|rdata|bss|reloc|pdata|xdata|idata|edata|tls|CRT)\b"
+)
+METADATA_SECTIONS = {".dynstr", ".dynsym", ".gnu.version", ".gnu.version_r", ".gnu.hash", ".hash",
+                     ".interp", ".note.gnu.property", ".note.gnu.build-id", ".note.ABI-tag"}
