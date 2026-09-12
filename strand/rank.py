@@ -103,3 +103,22 @@ def is_junk(s: str) -> bool:
         return False
     top = Counter(s).most_common(1)[0][1]
     return top / len(s) > 0.4 or len(set(s)) <= 2
+
+
+KIND_BONUS = {"static": 0.0, "stack": 3.0, "tight": 4.0, "decoded": 4.0, "xor": 3.0}
+
+
+def score(hit: StringHit) -> float:
+    v = hit.value.strip()
+    if NOISE.match(v) or is_junk(v):
+        return 0.0
+    hit.tags = tags_for(v)
+    s = 4.0 * text_quality(v)
+    s += min(len(v), 40) / 20.0
+    s += sum(w for name, _, w in TAGS if name in hit.tags)
+    if "winapi" in hit.tags:
+        s += 1.5
+    s += KIND_BONUS.get(hit.kind, 0.0)
+    if hit.kind == "static" and (METADATA.search(v) or hit.section in METADATA_SECTIONS):
+        s = min(s, 1.0)
+    return round(s, 2)
