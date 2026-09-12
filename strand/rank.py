@@ -95,3 +95,11 @@ METADATA = re.compile(
 )
 METADATA_SECTIONS = {".dynstr", ".dynsym", ".gnu.version", ".gnu.version_r", ".gnu.hash", ".hash",
                      ".interp", ".note.gnu.property", ".note.gnu.build-id", ".note.ABI-tag"}
+
+
+def is_junk(s: str) -> bool:
+    """Repetitive byte runs that happen to be printable (padding, tables, XOR noise)."""
+    if len(s) < 6:
+        return False
+    top = Counter(s).most_common(1)[0][1]
+    return top / len(s) > 0.4 or len(set(s)) <= 2
