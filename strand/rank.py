@@ -122,3 +122,18 @@ def score(hit: StringHit) -> float:
     if hit.kind == "static" and (METADATA.search(v) or hit.section in METADATA_SECTIONS):
         s = min(s, 1.0)
     return round(s, 2)
+
+
+# Emulated output below this score is almost always noise from a routine that
+# was not really a string decoder; static strings are kept regardless.
+MIN_EMULATED_SCORE = 6.0
+
+
+def rank(hits: list[StringHit]) -> list[StringHit]:
+    kept = []
+    for h in hits:
+        h.score = score(h)
+        if h.kind != "static" and h.score < MIN_EMULATED_SCORE:
+            continue
+        kept.append(h)
+    return sorted(kept, key=lambda h: -h.score)
