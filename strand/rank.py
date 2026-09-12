@@ -59,3 +59,30 @@ def tags_for(value: str) -> list[str]:
     if WIN_API.match(value):
         tags.append("winapi")
     return tags
+
+
+def _entropy(s: str) -> float:
+    c = Counter(s)
+    n = len(s)
+    return -sum(v / n * math.log2(v / n) for v in c.values())
+
+
+def text_quality(s: str) -> float:
+    """Roughly 0 (random bytes) to 1 (natural text / identifiers)."""
+    if not s:
+        return 0.0
+    n = len(s)
+    alpha = sum(ch.isalpha() for ch in s) / n
+    alnum_space = sum(ch.isalnum() or ch in " ._-/\\:%" for ch in s) / n
+    low = s.lower()
+    pairs = [low[i : i + 2] for i in range(n - 1)]
+    bigram = sum(p in COMMON_BIGRAMS for p in pairs) / max(1, len(pairs))
+    vowels = sum(ch in "aeiou" for ch in low) / max(1, sum(ch.isalpha() for ch in low))
+    vowel_ok = 1.0 if 0.2 <= vowels <= 0.6 else 0.4
+    case_flips = sum(1 for a, b in zip(s, s[1:]) if a.isalpha() and b.isalpha() and a.islower() and b.isupper())
+    flip_penalty = min(1.0, case_flips / max(1, n / 6))
+    q = 0.35 * alnum_space + 0.2 * alpha + 0.3 * min(1.0, bigram * 3) + 0.15 * vowel_ok
+    q -= 0.25 * flip_penalty
+    if n >= 8 and _entropy(s) > 4.2 and bigram < 0.05:
+        q -= 0.3
+    return max(0.0, min(1.0, q))
