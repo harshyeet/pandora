@@ -35,3 +35,28 @@ def _table(key: int) -> bytes:
     t = bytearray(b ^ key for b in range(256))
     t[0] = 0
     return bytes(t)
+
+
+def _check(value, enc, off, data, seen, known, min_len):
+    if value in seen or not MAYBE_IOC.search(value):
+        return None
+    tags = [t for t in tags_for(value) if t in STRONG_TAGS]
+    if not tags or is_junk(value):
+        return None
+    # url/ip/registry/pipe patterns are specific enough on their own; looser tags
+    # (email, paths, commands) also have to read like text
+    if not set(tags) & SELF_EVIDENT and text_quality(value) < 0.5:
+        return None
+    # plaintext XORed with 0x20 is a case-swapped copy of itself: if the
+    # original bytes already carry the same kind of IOC, it was never hidden
+    width = len(value) * (2 if enc == "utf-16le" else 1)
+    orig = data[off : off + width].decode("latin-1")
+    if enc == "utf-16le":
+        orig = orig[::2]
+    if set(tags) & set(tags_for(orig)):
+        return None
+    # a decoder already recovered this (the blob is just followed by other
+    # bytes that XOR into junk): don't report it twice
+    if any(k in value for k in known if len(k) >= min_len):
+        return None
+    return tags
