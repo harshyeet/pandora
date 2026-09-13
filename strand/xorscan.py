@@ -22,3 +22,16 @@ MAYBE_IOC = re.compile(
 )
 SELF_EVIDENT = {"url", "ipv4", "registry", "pipe_mutex"}
 MAX_SECTION = 8 * 1024 * 1024
+
+
+def _table(key: int) -> bytes:
+    """XOR translation table that leaves NUL bytes alone.
+
+    NULs in a file are nearly always padding or terminators rather than
+    ciphertext; XORing them would glue a run of the key byte onto every string.
+    Keeping them as NUL also keeps UTF-16 plaintext (whose zero high bytes were
+    encrypted to *key*) decodable, since key ^ key == 0 is untouched.
+    """
+    t = bytearray(b ^ key for b in range(256))
+    t[0] = 0
+    return bytes(t)
