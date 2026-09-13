@@ -28,3 +28,31 @@ class Options:
     all_functions: bool = False
     decoder_limit: int = 25
     raw_arch: int | None = None
+
+
+@dataclass
+class Report:
+    path: str
+    fmt: str
+    bits: int
+    n_functions: int = 0
+    strings: list[StringHit] = field(default_factory=list)
+    decoders: list[Function] = field(default_factory=list)
+    timings: dict[str, float] = field(default_factory=dict)
+
+    def of_kind(self, *kinds: str) -> list[StringHit]:
+        return [s for s in self.strings if s.kind in kinds]
+
+    def to_dict(self) -> dict:
+        return {
+            "file": self.path,
+            "format": self.fmt,
+            "bits": self.bits,
+            "functions": self.n_functions,
+            "decoders": [
+                {"va": f.va, "name": f.label, "score": round(f.decoder_score, 2), "xrefs": len(f.xrefs)}
+                for f in self.decoders
+            ],
+            "timings": {k: round(v, 3) for k, v in self.timings.items()},
+            "strings": [s.to_dict() for s in self.strings],
+        }
