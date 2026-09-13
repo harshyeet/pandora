@@ -24,6 +24,27 @@ SELF_EVIDENT = {"url", "ipv4", "registry", "pipe_mutex"}
 MAX_SECTION = 8 * 1024 * 1024
 
 
+def xor_scan(binary, known: set[str], min_len: int = 6) -> list[StringHit]:
+    out: list[StringHit] = []
+    seen: set[str] = set(known)
+    for sec in binary.sections:
+        if sec.executable or sec.file_size == 0 or sec.file_size > MAX_SECTION:
+            continue
+        if sec.name in METADATA_SECTIONS:
+            continue
+        data = binary.section_bytes(sec)
+        for key in range(1, 256):
+            for off, value, enc in extract(data.translate(_table(key)), min_len):
+                if _check(value, enc, off, data, seen, known, min_len) is None:
+                    continue
+                seen.add(value)
+                out.append(
+                    StringHit(value=value, kind="xor", encoding=enc, offset=sec.offset + off,
+                              va=sec.va + off, section=sec.name, xor_key=key)
+                )
+    return out
+
+
 def _table(key: int) -> bytes:
     """XOR translation table that leaves NUL bytes alone.
 
