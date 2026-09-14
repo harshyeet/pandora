@@ -56,3 +56,33 @@ class Report:
             "timings": {k: round(v, 3) for k, v in self.timings.items()},
             "strings": [s.to_dict() for s in self.strings],
         }
+
+
+def analyze(path: str, opts: Options | None = None) -> Report:
+    opts = opts or Options()
+    b = binmod.load(path, raw_arch=opts.raw_arch)
+    report = Report(path=path, fmt=b.fmt, bits=b.bits)
+
+    def timed(name):
+        class _T:
+            def __enter__(self):
+                self.t = time.perf_counter()
+
+            def __exit__(self, *a):
+                report.timings[name] = time.perf_counter() - self.t
+
+        return _T()
+
+    hits: list[StringHit] = []
+    with timed("static"):
+        static = static_strings(b, opts.min_len)
+    known = {s.value for s in static}
+    if "static" in opts.modes:
+        hits += static
+
+    if "xor" in opts.modes:
+        with timed("xor"):
+            hits += xor_scan(b, known, max(opts.min_len, 6))
+
+    report.strings = rank(hits)
+    return report
