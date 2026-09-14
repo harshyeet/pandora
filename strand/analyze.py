@@ -80,6 +80,27 @@ def analyze(path: str, opts: Options | None = None) -> Report:
     if "static" in opts.modes:
         hits += static
 
+    if {"stack", "decoded"} & set(opts.modes):
+        with timed("disasm"):
+            an = Analysis(b)
+        report.n_functions = len(an.functions)
+        emu = Emulator(b, set(an.functions))
+        if "stack" in opts.modes:
+            with timed("stack"):
+                stack = extract_stack_strings(
+                    an, emu, known, opts.min_len, opts.max_insns, opts.all_functions
+                )
+            hits += stack
+            known |= {s.value for s in stack}
+        if "decoded" in opts.modes:
+            with timed("decoded"):
+                decoded, decoders = extract_decoded(
+                    an, emu, known, opts.min_len, opts.max_insns, opts.decoder_limit
+                )
+            hits += decoded
+            known |= {s.value for s in decoded}
+            report.decoders = decoders
+
     if "xor" in opts.modes:
         with timed("xor"):
             hits += xor_scan(b, known, max(opts.min_len, 6))
