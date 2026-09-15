@@ -41,3 +41,46 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("-v", "--verbose", action="count", default=0)
     p.add_argument("--version", action="version", version=f"strand {__version__}")
     return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    logging.basicConfig(
+        level=logging.WARNING - 10 * min(args.verbose, 2),
+        format="%(levelname)s %(name)s: %(message)s",
+    )
+    modes = tuple(m.strip() for m in args.only.split(",") if m.strip())
+    bad = [m for m in modes if m not in ALL_MODES]
+    if bad:
+        print(f"strand: unknown pass(es): {', '.join(bad)}", file=sys.stderr)
+        return 2
+    opts = Options(
+        min_len=args.min_len,
+        modes=modes,
+        max_insns=args.max_insns,
+        all_functions=args.all_functions,
+        decoder_limit=args.decoders,
+        raw_arch=args.raw,
+    )
+    try:
+        report = analyze(args.file, opts)
+    except (OSError, UnsupportedBinary) as e:
+        print(f"strand: {e}", file=sys.stderr)
+        return 1
+
+    if args.min_score:
+        report.strings = [s for s in report.strings if s.score >= args.min_score]
+    if args.yara:
+        with open(args.yara, "w") as fh:
+            fh.write(generate(report))
+    if args.json:
+        json.dump(report.to_dict(), sys.stdout, indent=2)
+        sys.stdout.write("\n")
+    else:
+        sys.stdout.write(render(report, top=args.top, show_all=args.all,
+                                color=False if args.no_color else None))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
