@@ -43,3 +43,16 @@ def test_tags(value, tag):
 def test_tag_false_positives(value):
     tags = rank.tags_for(value)
     assert "email" not in tags and "winpath" not in tags and "ipv4" not in tags
+
+
+def test_ranking_prefers_iocs_over_noise():
+    hits = [StringHit(v, "static", "ascii") for v in ["xK3!qP", "AAAAAAAA", "http://a.example.net/x"]]
+    ranked = rank.rank(hits)
+    assert ranked[0].value == "http://a.example.net/x"
+    assert next(h for h in ranked if h.value == "AAAAAAAA").score == 0
+
+
+def test_low_quality_emulated_strings_dropped():
+    junk = StringHit("\\000", "decoded", "ascii")
+    good = StringHit("cmd.exe", "decoded", "ascii")
+    assert [h.value for h in rank.rank([junk, good])] == ["cmd.exe"]
