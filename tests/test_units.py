@@ -71,3 +71,11 @@ def test_merge_ranges():
 def test_immediate_classification():
     assert _built_from_immediates("hello", b"lehol")
     assert not _built_from_immediates("hello", b"\x32\x3f\x36\x36\x35")
+
+
+def test_raw_needs_arch(tmp_path):
+    p = tmp_path / "blob.bin"
+    p.write_bytes(b"\x90" * 16)
+    with pytest.raises(UnsupportedBinary):
+        load(str(p))
+    assert load(str(p), raw_arch=64).fmt == "raw"
