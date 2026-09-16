@@ -62,3 +62,7 @@ def test_xor_table_keeps_nul():
     t = _table(0x41)
     assert t[0] == 0 and t[ord("h") ^ 0x41] == ord("h")
     assert ("A\x00B\x00".encode("latin-1")).translate(_table(1)) == b"@\x00C\x00"
+
+
+def test_merge_ranges():
+    assert _merge([(10, 2), (12, 3), (20, 1), (0, 1)]) == [(0, 1), (10, 15), (20, 21)]
