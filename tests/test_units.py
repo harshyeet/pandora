@@ -79,3 +79,14 @@ def test_raw_needs_arch(tmp_path):
     with pytest.raises(UnsupportedBinary):
         load(str(p))
     assert load(str(p), raw_arch=64).fmt == "raw"
+
+
+def test_raw_shellcode_stack_string(tmp_path):
+    # push-free stack string: mov dword [rsp-0x10], 'evil'; mov dword [rsp-0xc], '.com'; ret
+    code = bytes.fromhex("c74424f06576696c c74424f42e636f6d c64424f800 c3")
+    p = tmp_path / "sc.bin"
+    p.write_bytes(code)
+    from strand.analyze import Options, analyze
+
+    r = analyze(str(p), Options(raw_arch=64, modes=("stack",)))
+    assert "evil.com" in {s.value for s in r.strings}
