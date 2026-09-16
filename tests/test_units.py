@@ -90,3 +90,15 @@ def test_raw_shellcode_stack_string(tmp_path):
 
     r = analyze(str(p), Options(raw_arch=64, modes=("stack",)))
     assert "evil.com" in {s.value for s in r.strings}
+
+
+def test_cli_json_and_yara(tmp_path, capsys, corpus):
+    path = corpus["rolling-O0"]
+    yar = tmp_path / "r.yar"
+    assert main([path, "--json", "--yara", str(yar)]) == 0
+    doc = json.loads(capsys.readouterr().out)
+    assert doc["format"] == "elf" and doc["decoders"]
+    assert any(s["kind"] == "decoded" for s in doc["strings"])
+    rule = yar.read_text()
+    assert rule.startswith("rule strand_rolling_O0") and "uint32(0) == 0x464c457f" in rule
+    assert "http://update.evil-cdn.net/gate.php" in rule  # listed as hidden metadata
