@@ -102,3 +102,7 @@ def test_cli_json_and_yara(tmp_path, capsys, corpus):
     rule = yar.read_text()
     assert rule.startswith("rule strand_rolling_O0") and "uint32(0) == 0x464c457f" in rule
     assert "http://update.evil-cdn.net/gate.php" in rule  # listed as hidden metadata
+
+
+def test_cli_rejects_unknown_pass(capsys, corpus):
+    assert main([corpus["plain-O0"], "--only", "static,bogus"]) == 2
