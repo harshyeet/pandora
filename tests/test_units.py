@@ -56,3 +56,9 @@ def test_low_quality_emulated_strings_dropped():
     junk = StringHit("\\000", "decoded", "ascii")
     good = StringHit("cmd.exe", "decoded", "ascii")
     assert [h.value for h in rank.rank([junk, good])] == ["cmd.exe"]
+
+
+def test_xor_table_keeps_nul():
+    t = _table(0x41)
+    assert t[0] == 0 and t[ord("h") ^ 0x41] == ord("h")
+    assert ("A\x00B\x00".encode("latin-1")).translate(_table(1)) == b"@\x00C\x00"
