@@ -66,3 +66,8 @@ def test_xor_table_keeps_nul():
 
 def test_merge_ranges():
     assert _merge([(10, 2), (12, 3), (20, 1), (0, 1)]) == [(0, 1), (10, 15), (20, 21)]
+
+
+def test_immediate_classification():
+    assert _built_from_immediates("hello", b"lehol")
+    assert not _built_from_immediates("hello", b"\x32\x3f\x36\x36\x35")
