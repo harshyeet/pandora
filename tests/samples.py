@@ -92,3 +92,47 @@ int main(int argc, char **argv)
     return 0;
 }
 """ % "\n".join(blobs)
+
+
+def src_stack() -> str:
+    def build(var: str, s: str) -> str:
+        lines = [f"    volatile char {var}[{len(s) + 1}];"]
+        lines += [f"    {var}[{i}] = {cchar(c)};" for i, c in enumerate(s)]
+        lines.append(f"    {var}[{len(s)}] = 0;")
+        return "\n".join(lines)
+
+    enc = bytes(b ^ TIGHT_KEY for b in TIGHT_SECRET.encode())
+    tight = [f"    volatile unsigned char t[{len(enc) + 1}];"]
+    tight += [f"    t[{i}] = 0x{b:02x};" for i, b in enumerate(enc)]
+    tight.append(f"    t[{len(enc)}] = 0;")
+    return """
+#include <stdio.h>
+
+__attribute__((noinline)) void run_cmd(void)
+{
+%s
+    puts((const char *)ps);
+}
+
+__attribute__((noinline)) void drop_path(void)
+{
+%s
+    puts((const char *)drop);
+}
+
+__attribute__((noinline)) void connect_back(void)
+{
+%s
+    for (int i = 0; i < %d; i++)
+        t[i] ^= 0x%02x;
+    puts((const char *)t);
+}
+
+int main(void)
+{
+    run_cmd();
+    drop_path();
+    connect_back();
+    return 0;
+}
+""" % (build("ps", STACK_SECRETS["ps"]), build("drop", STACK_SECRETS["drop"]), "\n".join(tight), len(enc), TIGHT_KEY)
