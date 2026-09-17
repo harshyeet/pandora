@@ -51,3 +51,44 @@ def carray(data: bytes) -> str:
 
 def cchar(c: str) -> str:
     return {"\\": "'\\\\'", "'": "'\\''"}.get(c, f"'{c}'")
+
+
+# ------------------------------------------------------------------ sources
+
+
+def src_rolling() -> str:
+    blobs = []
+    for name, value in ROLLING_SECRETS.items():
+        blobs.append(f"static const unsigned char enc_{name}[] = {carray(rolling(value.encode(), 0xA7))};")
+    return """
+#include <stdio.h>
+#include <stdlib.h>
+
+%s
+
+/* rolling-key XOR into a fresh heap buffer */
+__attribute__((noinline)) char *decode(const unsigned char *in, size_t n)
+{
+    char *out = malloc(n + 1);
+    unsigned char k = 0xA7;
+    for (size_t i = 0; i < n; i++) {
+        out[i] = (char)(in[i] ^ k);
+        k = (unsigned char)(k * 31 + 17);
+    }
+    out[n] = 0;
+    return out;
+}
+
+int main(int argc, char **argv)
+{
+    char *url = decode(enc_url, sizeof enc_url);
+    char *key = decode(enc_runkey, sizeof enc_runkey);
+    printf(decode(enc_fmt, sizeof enc_fmt), 3000);
+    puts(url);
+    puts(key);
+    if (argc > 5) {
+        puts(decode(enc_lock, sizeof enc_lock));
+    }
+    return 0;
+}
+""" % "\n".join(blobs)
