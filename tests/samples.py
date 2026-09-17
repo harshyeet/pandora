@@ -158,3 +158,17 @@ int main(void)
     return 0;
 }
 """ % (carray(enc), XOR_KEY)
+
+
+def src_plain() -> str:
+    return """
+#include <stdio.h>
+int main(int argc, char **argv)
+{
+    if (argc < 2) { puts("%s"); return 1; }
+    FILE *f = fopen(argv[1], "rb");
+    if (!f) { printf("%s\\n", argv[1]); return 1; }
+    fclose(f);
+    return 0;
+}
+""" % tuple(PLAIN_STRINGS)
