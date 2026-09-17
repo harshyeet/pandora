@@ -136,3 +136,25 @@ int main(void)
     return 0;
 }
 """ % (build("ps", STACK_SECRETS["ps"]), build("drop", STACK_SECRETS["drop"]), "\n".join(tight), len(enc), TIGHT_KEY)
+
+
+def src_xordata() -> str:
+    enc = bytes(b ^ XOR_KEY for b in XOR_SECRET.encode())
+    return """
+#include <stdio.h>
+
+/* single-byte XOR blob; decoded through an opaque function pointer so the
+   decoder is not reachable by direct call analysis */
+unsigned char cfg[] = %s;
+static void (*volatile hook)(unsigned char *, int);
+
+static void undo(unsigned char *p, int n) { for (int i = 0; i < n; i++) p[i] ^= 0x%02x; }
+
+int main(void)
+{
+    hook = undo;
+    hook(cfg, sizeof cfg);
+    fwrite(cfg, 1, sizeof cfg, stdout);
+    return 0;
+}
+""" % (carray(enc), XOR_KEY)
