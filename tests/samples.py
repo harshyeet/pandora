@@ -35,3 +35,19 @@ PE_SECRET = "\\\\.\\pipe\\strand_test"
 PE_KEY = 0x37
 WIDE_SECRET = "HKCU\\Software\\strand\\cfg"
 PLAIN_STRINGS = ["usage: plain <file>", "could not open %s"]
+
+
+def rolling(data: bytes, key: int) -> bytes:
+    out = bytearray()
+    for b in data:
+        out.append(b ^ key)
+        key = (key * 31 + 17) & 0xFF
+    return bytes(out)
+
+
+def carray(data: bytes) -> str:
+    return "{" + ", ".join(f"0x{b:02x}" for b in data) + "}"
+
+
+def cchar(c: str) -> str:
+    return {"\\": "'\\\\'", "'": "'\\''"}.get(c, f"'{c}'")
