@@ -21,3 +21,17 @@ def test_rolling_decoder(reports, opt, secret):
     r = reports(f"rolling{opt}")
     assert_hidden(r, secret)
     assert secret in values(r, "decoded")
+
+
+@pytest.mark.parametrize("opt", OPTS)
+def test_decoder_identified_by_name(reports, opt):
+    r = reports(f"rolling{opt}")
+    assert r.decoders and r.decoders[0].label == "decode"
+
+
+@pytest.mark.parametrize("opt", OPTS)
+def test_decoded_strings_attributed_to_callsites(reports, opt):
+    r = reports(f"rolling{opt}")
+    hits = [s for s in r.strings if s.kind == "decoded"]
+    assert len({h.callsite for h in hits}) == len(hits)
+    assert all(h.function == r.decoders[0].va for h in hits)
