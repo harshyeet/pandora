@@ -172,3 +172,42 @@ int main(int argc, char **argv)
     return 0;
 }
 """ % tuple(PLAIN_STRINGS)
+
+
+def src_pe() -> str:
+    enc = bytes(b ^ PE_KEY for b in PE_SECRET.encode())
+    wide = WIDE_SECRET.encode("utf-16le")
+    wenc = rolling(wide, 0x21)
+    return """
+/* freestanding PE: no CRT, no imports */
+static const unsigned char enc_pipe[] = %s;
+static const unsigned char enc_wide[] = %s;
+static char pipe_name[64];
+static unsigned short wide_buf[64];
+volatile void *sink;
+
+__attribute__((noinline)) void xor_decode(char *dst, const unsigned char *src, int n, unsigned char key)
+{
+    for (int i = 0; i < n; i++)
+        dst[i] = (char)(src[i] ^ key);
+    dst[n] = 0;
+}
+
+__attribute__((noinline)) void roll_decode(unsigned char *dst, const unsigned char *src, int n)
+{
+    unsigned char k = 0x21;
+    for (int i = 0; i < n; i++) {
+        dst[i] = src[i] ^ k;
+        k = (unsigned char)(k * 31 + 17);
+    }
+}
+
+int start(void)
+{
+    xor_decode(pipe_name, enc_pipe, sizeof enc_pipe, 0x%02x);
+    roll_decode((unsigned char *)wide_buf, enc_wide, sizeof enc_wide);
+    sink = pipe_name;
+    sink = wide_buf;
+    return 0;
+}
+""" % (carray(enc), carray(wenc), PE_KEY)
