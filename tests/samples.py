@@ -211,3 +211,32 @@ int start(void)
     return 0;
 }
 """ % (carray(enc), carray(wenc), PE_KEY)
+
+
+# ------------------------------------------------------------------ build
+
+ELF_SAMPLES = {"rolling": src_rolling, "stack": src_stack, "xordata": src_xordata, "plain": src_plain}
+OPT_LEVELS = ("-O0", "-O2")
+
+
+def build(outdir: str) -> dict[str, str]:
+    """Compile every sample; returns {name: path}. Missing toolchains are skipped."""
+    os.makedirs(outdir, exist_ok=True)
+    built: dict[str, str] = {}
+    cc = shutil.which("gcc") or shutil.which("cc")
+    if cc:
+        for name, fn in ELF_SAMPLES.items():
+            src = os.path.join(outdir, f"{name}.c")
+            with open(src, "w") as fh:
+                fh.write(fn())
+            for opt in OPT_LEVELS:
+                out = os.path.join(outdir, f"{name}{opt}")
+                subprocess.run([cc, opt, "-w", "-fno-inline-small-functions", src, "-o", out], check=True)
+                built[f"{name}{opt}"] = out
+    return built
+
+
+if __name__ == "__main__":
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "bin")
+    for name, path in build(out).items():
+        print(f"{name:12} {path}")
