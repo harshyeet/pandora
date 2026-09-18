@@ -1,0 +1,23 @@
+"""End-to-end tests: every hidden string is absent statically and recovered by the right pass."""
+
+import pytest
+
+import samples
+
+OPTS = samples.OPT_LEVELS
+
+
+def values(report, *kinds):
+    return {s.value for s in report.strings if s.kind in kinds}
+
+
+def assert_hidden(report, secret):
+    assert secret not in values(report, "static"), "secret leaked into static strings; sample is broken"
+
+
+@pytest.mark.parametrize("opt", OPTS)
+@pytest.mark.parametrize("secret", list(samples.ROLLING_SECRETS.values()))
+def test_rolling_decoder(reports, opt, secret):
+    r = reports(f"rolling{opt}")
+    assert_hidden(r, secret)
+    assert secret in values(r, "decoded")
