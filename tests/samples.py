@@ -233,6 +233,20 @@ def build(outdir: str) -> dict[str, str]:
                 out = os.path.join(outdir, f"{name}{opt}")
                 subprocess.run([cc, opt, "-w", "-fno-inline-small-functions", src, "-o", out], check=True)
                 built[f"{name}{opt}"] = out
+    clang = shutil.which("clang")
+    if clang and shutil.which("lld-link"):
+        src = os.path.join(outdir, "pe.c")
+        with open(src, "w") as fh:
+            fh.write(src_pe())
+        for opt in OPT_LEVELS:
+            out = os.path.join(outdir, f"pe{opt}.exe")
+            r = subprocess.run(
+                [clang, "--target=x86_64-pc-windows-msvc", opt, "-fno-builtin", "-nostdlib",
+                 "-fuse-ld=lld", "-Wl,/entry:start", "-Wl,/subsystem:console", src, "-o", out],
+                capture_output=True,
+            )
+            if r.returncode == 0:
+                built[f"pe{opt}"] = out
     return built
 
 
