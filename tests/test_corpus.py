@@ -35,3 +35,18 @@ def test_decoded_strings_attributed_to_callsites(reports, opt):
     hits = [s for s in r.strings if s.kind == "decoded"]
     assert len({h.callsite for h in hits}) == len(hits)
     assert all(h.function == r.decoders[0].va for h in hits)
+
+
+@pytest.mark.parametrize("opt", OPTS)
+@pytest.mark.parametrize("secret", list(samples.STACK_SECRETS.values()))
+def test_stack_strings(reports, opt, secret):
+    r = reports(f"stack{opt}")
+    assert_hidden(r, secret)
+    assert secret in values(r, "stack")
+
+
+@pytest.mark.parametrize("opt", OPTS)
+def test_tight_string(reports, opt):
+    r = reports(f"stack{opt}")
+    assert_hidden(r, samples.TIGHT_SECRET)
+    assert samples.TIGHT_SECRET in values(r, "tight")
