@@ -1,0 +1,48 @@
+# strand
+
+**Recover the strings malware tries to hide.** `strand` takes an x86/x64 ELF
+or PE binary (or raw shellcode) and pulls out the strings that a plain
+`strings` run misses: strings decoded at runtime, assembled byte by byte on
+the stack, decrypted in place, or XOR-encoded in a data section. Every result
+is tagged and ranked, so the C2 URL comes first and the compiler noise comes last.
+
+It works the way [FLARE FLOSS](https://github.com/mandiant/flare-floss) does,
+using disassembly heuristics plus CPU emulation, and is written from scratch
+in about 2,000 lines of Python on [Unicorn](https://www.unicorn-engine.org/)
+and [Capstone](https://www.capstone-engine.org/).
+
+```
+$ strand tests/bin/rolling-O2
+strand · tests/bin/rolling-O2
+ELF 64-bit · 9 functions · static 0.00s, disasm 0.00s, decoded 0.01s
+
+DECODER CANDIDATES
+  0x0000401200  decode                       score   6.5  xrefs 4
+
+DECODED STRINGS (4)  recovered by emulating decoding routines
+   17.9  http://update.evil-cdn.net/gate.php [url,domain]  call 0x401072 → 0x401200
+   14.8  Software\Microsoft\Windows\CurrentVersion\Run [registry]  call 0x401086 → 0x401200
+   11.4  /tmp/.cache/x11-lock [unixpath]  call 0x4010d6 → 0x401200
+    9.4  beacon interval %d ms [format]  call 0x40109a → 0x401200
+
+STATIC STRINGS (83)  plain strings in the file, ranked
+    4.9  deregister_tm_clones  off 0x349d
+    ...
+```
+
+None of those four strings exists anywhere in the file. Each one is encrypted
+with a rolling XOR key and decoded into a heap buffer at runtime.
+`/tmp/.cache/x11-lock` is only decoded on a branch that never runs without
+special arguments, and `strand` recovers it anyway (see
+[call-site emulation](#3-decoded-strings)).
+
+```
+$ strand tests/bin/stack-O0 --only stack
+TIGHT STRINGS (1)  built on the stack and decoded in place
+   11.6  185.220.101.47:4444 [ipv4]  in 0x401285
+
+STACK STRINGS (2)  assembled byte by byte in a stack frame
+   13.9  C:\Users\Public\svc.exe [winpath,exe]  in 0x4011eb
+   12.3  powershell -nop -w hidden [command]  in 0x401149
+```
+
