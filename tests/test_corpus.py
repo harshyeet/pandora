@@ -50,3 +50,12 @@ def test_tight_string(reports, opt):
     r = reports(f"stack{opt}")
     assert_hidden(r, samples.TIGHT_SECRET)
     assert samples.TIGHT_SECRET in values(r, "tight")
+
+
+@pytest.mark.parametrize("opt", OPTS)
+def test_xor_bruteforce(reports, opt):
+    r = reports(f"xordata{opt}")
+    assert_hidden(r, samples.XOR_SECRET)
+    hit = next(s for s in r.strings if s.value == samples.XOR_SECRET)
+    assert hit.kind == "xor" and hit.xor_key == samples.XOR_KEY
+    assert "url" in hit.tags and "ipv4" in hit.tags
