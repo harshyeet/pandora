@@ -59,3 +59,13 @@ def test_xor_bruteforce(reports, opt):
     hit = next(s for s in r.strings if s.value == samples.XOR_SECRET)
     assert hit.kind == "xor" and hit.xor_key == samples.XOR_KEY
     assert "url" in hit.tags and "ipv4" in hit.tags
+
+
+@pytest.mark.parametrize("opt", OPTS)
+def test_pe_decoders(reports, opt):
+    r = reports(f"pe{opt}")
+    assert r.fmt == "pe" and r.bits == 64
+    decoded = {s.value: s for s in r.strings if s.kind == "decoded"}
+    assert samples.PE_SECRET in decoded
+    assert samples.WIDE_SECRET in decoded
+    assert decoded[samples.WIDE_SECRET].encoding == "utf-16le"
