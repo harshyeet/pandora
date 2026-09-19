@@ -77,3 +77,11 @@ def test_plain_binary_has_no_false_positives(reports, opt):
     assert not values(r, "stack", "tight", "decoded", "xor")
     for s in samples.PLAIN_STRINGS:
         assert s in values(r, "static")
+
+
+@pytest.mark.parametrize("name", ["rolling-O0", "stack-O0", "xordata-O0", "pe-O0"])
+def test_hidden_strings_outrank_static_noise(reports, name):
+    r = reports(name)
+    hidden = [s for s in r.strings if s.kind != "static"]
+    static = [s for s in r.strings if s.kind == "static"]
+    assert hidden and min(h.score for h in hidden) > max(s.score for s in static[:5])
