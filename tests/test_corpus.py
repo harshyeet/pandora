@@ -69,3 +69,11 @@ def test_pe_decoders(reports, opt):
     assert samples.PE_SECRET in decoded
     assert samples.WIDE_SECRET in decoded
     assert decoded[samples.WIDE_SECRET].encoding == "utf-16le"
+
+
+@pytest.mark.parametrize("opt", OPTS)
+def test_plain_binary_has_no_false_positives(reports, opt):
+    r = reports(f"plain{opt}")
+    assert not values(r, "stack", "tight", "decoded", "xor")
+    for s in samples.PLAIN_STRINGS:
+        assert s in values(r, "static")
