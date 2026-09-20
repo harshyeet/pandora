@@ -154,3 +154,16 @@ ratio of everything a single invocation wrote, and discards the whole
 invocation if it is mostly noise. On `/usr/bin/ssh` this removes dozens of
 junk "strings" from crypto routines and leaves no false positives.
 
+### 4. XOR brute force (`xorscan.py`)
+
+Emulation only finds strings whose decoder it can run. As a cheap
+complementary pass, each non-executable section is XORed with every key from
+1 to 255. Two details matter:
+
+* **NUL bytes are left alone.** XORing padding would glue a run of the key
+  byte onto every string (`AAAAAAAAhttp://…`) and break both the regexes and
+  the junk filter. Leaving NULs in place also keeps UTF-16 decodable.
+* **Only strong IOCs are kept** (URLs, IPs, registry keys, paths, pipes,
+  commands), and only if the original bytes did not already carry the same IOC.
+  Plaintext XORed with `0x20` is just a case-swapped copy of itself.
+
