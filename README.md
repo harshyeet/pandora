@@ -107,3 +107,20 @@ bytes. PIE executables are rebased to `0x400000` and their
 right strings during emulation. `GLOB_DAT`/`JUMP_SLOT` relocations and the PE
 import table give the address of every import slot.
 
+### 2. Stack strings and tight strings (`stackstrings.py`)
+
+Compilers turn `char s[] = {'c','m','d',0}` into a run of
+`mov byte [rbp-0x1c], 0x63` instructions, or into `movabs rax, imm64` at
+`-O2`, so the string never appears contiguously in the file.
+
+* **Candidate selection:** functions are scored by how many printable bytes
+  they store as immediates into their frame (`rbp`/`rsp`-relative) or load
+  into 32/64-bit registers.
+* **Recovery:** each candidate is emulated. Every time it calls out (an import,
+  or another function, which is skipped), the live stack frame is snapshotted
+  and scanned, once more after it returns. Identical snapshots, such as a loop
+  calling `puts`, are de-duplicated by hash.
+* **Stack vs tight:** a recovered string whose characters are covered by the
+  function's own immediates is a *stack string*. One that isn't was decoded
+  after being built, which makes it a *tight string*.
+
