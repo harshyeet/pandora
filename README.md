@@ -99,3 +99,11 @@ strand sample --all-functions -v       # emulate everything, show progress
                 └──────────────┘
 ```
 
+### 1. Loader (`binary.py`)
+
+Builds a uniform memory model from ELF (`pyelftools`), PE (`pefile`) or raw
+bytes. PIE executables are rebased to `0x400000` and their
+`R_*_RELATIVE` relocations applied, so pointer tables in `.data` point at the
+right strings during emulation. `GLOB_DAT`/`JUMP_SLOT` relocations and the PE
+import table give the address of every import slot.
+
