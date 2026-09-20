@@ -124,3 +124,33 @@ Compilers turn `char s[] = {'c','m','d',0}` into a run of
   function's own immediates is a *stack string*. One that isn't was decoded
   after being built, which makes it a *tight string*.
 
+### 3. Decoded strings (`decoders.py`)
+
+**Finding decoders.** Every function gets a decoder score from its loop
+bodies (code between a backward jump and its target): XOR with two different
+operands (`xor eax, eax` is a zeroing idiom, not crypto), shifts and rotates,
+8-bit arithmetic, and byte or vector stores to memory. A routine called from
+many places scores higher, and one that calls a lot of other functions scores
+lower.
+
+**Running decoders: caller emulation.** For each decoder, every function that
+calls it is emulated from its start. Calls to anything else are skipped, but
+calls to the decoder are stepped into. While the decoder runs, every memory
+write outside its own stack frame is recorded. When execution reaches the
+return address, the written ranges are read back and scanned. Each string is
+attributed to the exact call site that produced it.
+
+**Running decoders: call-site emulation.** Some call sites sit on branches the
+emulated path never took (`if (argc > 5) decode(...)`). For those, emulation
+restarts a few instructions before the `call`, walking back until it hits the
+previous branch or call. That is usually enough to set up the arguments
+(`lea rdi, [blob]; mov esi, len; call decode`) without needing the path
+condition.
+
+**Rejecting non-decoders.** Hash functions, ciphers and compressors also loop
+over bytes with XOR and shifts. The difference is what they *write*: a string
+decoder writes text, a cipher writes noise. `strand` measures the printable
+ratio of everything a single invocation wrote, and discards the whole
+invocation if it is mostly noise. On `/usr/bin/ssh` this removes dozens of
+junk "strings" from crypto routines and leaves no false positives.
+
