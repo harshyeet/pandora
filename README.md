@@ -46,3 +46,32 @@ STACK STRINGS (2)  assembled byte by byte in a stack frame
    12.3  powershell -nop -w hidden [command]  in 0x401149
 ```
 
+## Install
+
+```sh
+git clone <this repo> && cd strand
+python -m venv .venv && . .venv/bin/activate
+pip install -e '.[dev]'
+```
+
+Python 3.10+. Dependencies: `unicorn`, `capstone`, `pefile`, `pyelftools`.
+
+## Usage
+
+```sh
+strand sample.exe                      # full report
+strand sample.exe --json > out.json    # machine-readable
+strand sample.exe --yara sample.yar    # also emit a starter YARA rule
+strand sample.bin --raw 32             # raw 32-bit shellcode
+strand sample --only decoded,stack     # pick passes: static,stack,decoded,xor
+strand sample --all-functions -v       # emulate everything, show progress
+```
+
+| flag | meaning |
+|---|---|
+| `-n / --min-len` | minimum string length (default 4) |
+| `--top N`, `--all` | how many static strings to print |
+| `--min-score S` | hide strings ranked below `S` |
+| `--max-insns N` | instruction budget per emulation run (default 200k) |
+| `--decoders N` | how many decoder candidates to emulate (default 25) |
+
