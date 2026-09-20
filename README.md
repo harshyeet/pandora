@@ -75,3 +75,27 @@ strand sample --all-functions -v       # emulate everything, show progress
 | `--max-insns N` | instruction budget per emulation run (default 200k) |
 | `--decoders N` | how many decoder candidates to emulate (default 25) |
 
+## How it works
+
+```
+                ┌──────────────┐
+  binary ──────▶│ loader       │  ELF / PE / raw → segments, sections, symbols,
+                └──────┬───────┘  import slots, relocation patches
+                       │
+        ┌──────────────┼──────────────────────┬────────────────────┐
+        ▼              ▼                      ▼                    ▼
+  ┌───────────┐  ┌──────────────┐     ┌──────────────┐     ┌─────────────┐
+  │ static    │  │ disassembly  │     │              │     │ XOR brute   │
+  │ ASCII +   │  │ functions,   │────▶│  emulator    │     │ force over  │
+  │ UTF-16LE  │  │ xrefs,       │     │  (Unicorn)   │     │ data        │
+  └─────┬─────┘  │ features     │     └──┬────────┬──┘     │ sections    │
+        │        └──────────────┘        │        │        └──────┬──────┘
+        │                         stack/tight   decoded           │
+        │                          strings      strings           │
+        └──────────────┬─────────────┴──────────┴─────────────────┘
+                       ▼
+                ┌──────────────┐
+                │ tag + rank   │──▶ text report / JSON / YARA
+                └──────────────┘
+```
+
