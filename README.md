@@ -167,3 +167,12 @@ complementary pass, each non-executable section is XORed with every key from
   commands), and only if the original bytes did not already carry the same IOC.
   Plaintext XORed with `0x20` is just a case-swapped copy of itself.
 
+### 5. Ranking (`rank.py`)
+
+Each string gets a score built from IOC tags (URL, IPv4, e-mail, registry,
+Windows and Unix paths, named pipes and mutexes, user agents, shell commands,
+crypto terms, GUIDs, base64, Win32 API names) plus a text-quality estimate
+(character classes, English bigrams, vowel ratio, entropy). Strings recovered
+by emulation get a bonus, while linker metadata (`puts@GLIBC_2.2.5`,
+`.dynstr`, `ld-linux`) and repetitive junk are pushed to the bottom.
+
