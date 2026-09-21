@@ -217,3 +217,29 @@ Three problems came up while building it:
 Together, these brought `/usr/bin/ssh` (stripped, PIE, 1 MB, 564 functions)
 from 47s to 24s.
 
+## Test corpus
+
+`tests/samples.py` generates C programs that each hide strings with a different
+technique. The secrets are encrypted *by the generator*, so the plaintext
+never appears in the binaries. Each sample is compiled at `-O0` and `-O2`
+(and as a freestanding PE via `clang` + `lld-link` when available):
+
+| sample | technique | recovered by |
+|---|---|---|
+| `rolling` | rolling-key XOR into `malloc`'d buffers, one call on a dead branch | `decoded` |
+| `stack` | strings built char by char; IP built XOR-encrypted then decoded in place | `stack`, `tight` |
+| `xordata` | single-byte XOR blob decoded through an opaque function pointer | `xor` |
+| `pe` | PE32+, XOR into `.bss`, rolling XOR producing UTF-16 | `decoded` |
+| `plain` | control: nothing hidden, must produce no hidden-string hits | none |
+
+Every test asserts both directions: the secret is **absent** from static
+strings, so the sample really hides it, and it is **recovered** by the
+expected pass.
+
+```sh
+pytest -q          # 50 tests, ~2s; builds the corpus into a temp dir
+python tests/samples.py   # build the corpus into tests/bin to play with it
+```
+
+No real malware is needed or included.
+
