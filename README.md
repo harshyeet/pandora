@@ -1,6 +1,6 @@
-# strand
+# Pandora
 
-**Recover the strings malware tries to hide.** `strand` takes an x86/x64 ELF
+**Recover the strings malware tries to hide.** Pandora (`pandora`) takes an x86/x64 ELF
 or PE binary (or raw shellcode) and pulls out the strings that a plain
 `strings` run misses: strings decoded at runtime, assembled byte by byte on
 the stack, decrypted in place, or XOR-encoded in a data section. Every result
@@ -12,8 +12,8 @@ in about 2,000 lines of Python on [Unicorn](https://www.unicorn-engine.org/)
 and [Capstone](https://www.capstone-engine.org/).
 
 ```
-$ strand tests/bin/rolling-O2
-strand · tests/bin/rolling-O2
+$ pandora tests/bin/rolling-O2
+pandora · tests/bin/rolling-O2
 ELF 64-bit · 9 functions · static 0.00s, disasm 0.00s, decoded 0.01s
 
 DECODER CANDIDATES
@@ -33,11 +33,11 @@ STATIC STRINGS (83)  plain strings in the file, ranked
 None of those four strings exists anywhere in the file. Each one is encrypted
 with a rolling XOR key and decoded into a heap buffer at runtime.
 `/tmp/.cache/x11-lock` is only decoded on a branch that never runs without
-special arguments, and `strand` recovers it anyway (see
+special arguments, and `pandora` recovers it anyway (see
 [call-site emulation](#3-decoded-strings)).
 
 ```
-$ strand tests/bin/stack-O0 --only stack
+$ pandora tests/bin/stack-O0 --only stack
 TIGHT STRINGS (1)  built on the stack and decoded in place
    11.6  185.220.101.47:4444 [ipv4]  in 0x401285
 
@@ -49,7 +49,7 @@ STACK STRINGS (2)  assembled byte by byte in a stack frame
 ## Install
 
 ```sh
-git clone <this repo> && cd strand
+git clone <this repo> && cd pandora
 python -m venv .venv && . .venv/bin/activate
 pip install -e '.[dev]'
 ```
@@ -59,12 +59,12 @@ Python 3.10+. Dependencies: `unicorn`, `capstone`, `pefile`, `pyelftools`.
 ## Usage
 
 ```sh
-strand sample.exe                      # full report
-strand sample.exe --json > out.json    # machine-readable
-strand sample.exe --yara sample.yar    # also emit a starter YARA rule
-strand sample.bin --raw 32             # raw 32-bit shellcode
-strand sample --only decoded,stack     # pick passes: static,stack,decoded,xor
-strand sample --all-functions -v       # emulate everything, show progress
+pandora sample.exe                      # full report
+pandora sample.exe --json > out.json    # machine-readable
+pandora sample.exe --yara sample.yar    # also emit a starter YARA rule
+pandora sample.bin --raw 32             # raw 32-bit shellcode
+pandora sample --only decoded,stack     # pick passes: static,stack,decoded,xor
+pandora sample --all-functions -v       # emulate everything, show progress
 ```
 
 | flag | meaning |
@@ -149,7 +149,7 @@ condition.
 
 **Rejecting non-decoders.** Hash functions, ciphers and compressors also loop
 over bytes with XOR and shifts. The difference is what they *write*: a string
-decoder writes text, a cipher writes noise. `strand` measures the printable
+decoder writes text, a cipher writes noise. `pandora` measures the printable
 ratio of everything a single invocation wrote, and discards the whole
 invocation if it is mostly noise. On `/usr/bin/ssh` this removes dozens of
 junk "strings" from crypto routines and leaves no false positives.

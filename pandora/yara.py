@@ -23,7 +23,7 @@ def _rule_name(path: str) -> str:
     base = re.sub(r"[^A-Za-z0-9_]", "_", os.path.basename(path))
     if not base or base[0].isdigit():
         base = "s_" + base
-    return f"strand_{base}"
+    return f"pandora_{base}"
 
 
 def generate(report: Report, min_score: float = 6.0) -> str:
@@ -33,7 +33,7 @@ def generate(report: Report, min_score: float = 6.0) -> str:
 
     magic = {"elf": "uint32(0) == 0x464c457f", "pe": "uint16(0) == 0x5a4d"}.get(report.fmt)
     lines = [f"rule {_rule_name(report.path)}", "{", "    meta:"]
-    lines.append('        generator = "strand"')
+    lines.append('        generator = "pandora"')
     lines.append(f'        source = "{_escape(os.path.basename(report.path))}"')
     for i, h in enumerate(hidden):
         lines.append(f'        hidden_{i} = "{_escape(h.value[:120])}"  // {h.kind}')

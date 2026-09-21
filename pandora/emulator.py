@@ -8,7 +8,7 @@ Design notes
 * Every import slot (ELF GOT entry / PE IAT entry) is overwritten with the
   address of a *thunk*: a ``ret`` (or ``ret N`` for 32-bit stdcall) in a
   dedicated region. A code hook on that region runs the matching Python
-  handler from :mod:`strand.apis`. That one mechanism covers ``call [iat]``,
+  handler from :mod:`pandora.apis`. That one mechanism covers ``call [iat]``,
   PLT stubs, ``mov rax,[got]; call rax`` and tail jumps alike.
 * Internal functions are skipped by default (simulated ``ret`` with a zero
   return value) unless a run's policy asks to step into them. Block hooks are

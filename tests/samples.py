@@ -3,7 +3,7 @@
 Each sample is a small C program that hides strings with one technique. The
 secrets are encrypted here, at build time, so the plaintext never appears in
 the compiled binary. That lets the tests assert two things: the secret is
-absent from static strings, and strand recovers it with the expected pass.
+absent from static strings, and pandora recovers it with the expected pass.
 
 Run directly to build into ./tests/bin:  python tests/samples.py
 """
@@ -31,9 +31,9 @@ TIGHT_SECRET = "185.220.101.47:4444"
 TIGHT_KEY = 0x5A
 XOR_SECRET = "http://198.51.100.23/payload.bin"
 XOR_KEY = 0x41
-PE_SECRET = "\\\\.\\pipe\\strand_test"
+PE_SECRET = "\\\\.\\pipe\\pandora_test"
 PE_KEY = 0x37
-WIDE_SECRET = "HKCU\\Software\\strand\\cfg"
+WIDE_SECRET = "HKCU\\Software\\pandora\\cfg"
 PLAIN_STRINGS = ["usage: plain <file>", "could not open %s"]
 
 

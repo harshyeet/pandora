@@ -16,7 +16,7 @@ from .yara import generate
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="strand",
+        prog="pandora",
         description="Recover obfuscated strings from x86/x64 ELF and PE binaries: "
         "static, stack, tight and decoded strings, plus XOR-hidden IOCs.",
     )
@@ -39,7 +39,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--raw", type=int, choices=(32, 64), help="treat input as raw shellcode of this width")
     p.add_argument("--no-color", action="store_true")
     p.add_argument("-v", "--verbose", action="count", default=0)
-    p.add_argument("--version", action="version", version=f"strand {__version__}")
+    p.add_argument("--version", action="version", version=f"pandora {__version__}")
     return p
 
 
@@ -52,7 +52,7 @@ def main(argv: list[str] | None = None) -> int:
     modes = tuple(m.strip() for m in args.only.split(",") if m.strip())
     bad = [m for m in modes if m not in ALL_MODES]
     if bad:
-        print(f"strand: unknown pass(es): {', '.join(bad)}", file=sys.stderr)
+        print(f"pandora: unknown pass(es): {', '.join(bad)}", file=sys.stderr)
         return 2
     opts = Options(
         min_len=args.min_len,
@@ -65,7 +65,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         report = analyze(args.file, opts)
     except (OSError, UnsupportedBinary) as e:
-        print(f"strand: {e}", file=sys.stderr)
+        print(f"pandora: {e}", file=sys.stderr)
         return 1
 
     if args.min_score:

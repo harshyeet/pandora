@@ -4,13 +4,13 @@ import json
 
 import pytest
 
-from strand import rank
-from strand.binary import UnsupportedBinary, load
-from strand.cli import main
-from strand.decoders import _merge
-from strand.stackstrings import _built_from_immediates
-from strand.strings import StringHit, extract
-from strand.xorscan import _table
+from pandora import rank
+from pandora.binary import UnsupportedBinary, load
+from pandora.cli import main
+from pandora.decoders import _merge
+from pandora.stackstrings import _built_from_immediates
+from pandora.strings import StringHit, extract
+from pandora.xorscan import _table
 
 
 def test_extract_ascii_and_utf16():
@@ -86,7 +86,7 @@ def test_raw_shellcode_stack_string(tmp_path):
     code = bytes.fromhex("c74424f06576696c c74424f42e636f6d c64424f800 c3")
     p = tmp_path / "sc.bin"
     p.write_bytes(code)
-    from strand.analyze import Options, analyze
+    from pandora.analyze import Options, analyze
 
     r = analyze(str(p), Options(raw_arch=64, modes=("stack",)))
     assert "evil.com" in {s.value for s in r.strings}
@@ -100,7 +100,7 @@ def test_cli_json_and_yara(tmp_path, capsys, corpus):
     assert doc["format"] == "elf" and doc["decoders"]
     assert any(s["kind"] == "decoded" for s in doc["strings"])
     rule = yar.read_text()
-    assert rule.startswith("rule strand_rolling_O0") and "uint32(0) == 0x464c457f" in rule
+    assert rule.startswith("rule pandora_rolling_O0") and "uint32(0) == 0x464c457f" in rule
     assert "http://update.evil-cdn.net/gate.php" in rule  # listed as hidden metadata
 
 

@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 import samples  # noqa: E402
 
-from strand.analyze import Options, analyze  # noqa: E402
+from pandora.analyze import Options, analyze  # noqa: E402
 
 
 @pytest.fixture(scope="session")

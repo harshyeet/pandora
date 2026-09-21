@@ -46,7 +46,7 @@ def use_color(stream) -> bool:
 def render(report: Report, *, top: int = 40, show_all: bool = False, color: bool | None = None) -> str:
     st = Style(use_color(sys.stdout) if color is None else color)
     out: list[str] = []
-    out.append(st.bold(f"strand · {report.path}"))
+    out.append(st.bold(f"pandora · {report.path}"))
     meta = f"{report.fmt.upper()} {report.bits}-bit"
     if report.n_functions:
         meta += f" · {report.n_functions} functions"
