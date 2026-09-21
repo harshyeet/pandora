@@ -243,3 +243,19 @@ python tests/samples.py   # build the corpus into tests/bin to play with it
 
 No real malware is needed or included.
 
+## Limitations
+
+* x86 and x86-64 only.
+* Decoder arguments are recovered from the calling function or the few
+  instructions before the call. Arguments computed several frames up, or
+  passed through globals set elsewhere, will be missed.
+* Branches follow whatever the zeroed initial state implies. There is no path
+  exploration or symbolic execution.
+* Decoders reached only through function pointers or vtables have no direct
+  xrefs and are not run (the XOR pass still catches simple cases).
+* Self-modifying code and packed binaries need unpacking first.
+* 32-bit stdcall cleanup is only known for the APIs listed in `apis.py`.
+
+## License
+
+MIT
