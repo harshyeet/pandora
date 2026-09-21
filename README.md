@@ -176,3 +176,44 @@ crypto terms, GUIDs, base64, Win32 API names) plus a text-quality estimate
 by emulation get a bonus, while linker metadata (`puts@GLIBC_2.2.5`,
 `.dynstr`, `ld-linux`) and repetitive junk are pushed to the bottom.
 
+## The emulator, and three bugs worth knowing about
+
+`emulator.py` is the core. Some design choices:
+
+* **Imports become Python.** Every GOT/IAT slot is rewritten to point at a
+  *thunk*, a single `ret` (or `ret N` for 32-bit stdcall) in a reserved
+  region. A code hook on that region runs a small Python implementation of
+  `malloc`, `memcpy`, `strlen`, `HeapAlloc`, `VirtualAlloc` and others. One
+  mechanism covers `call [iat]`, PLT stubs, `mov rax, [got]; call rax` and
+  tail jumps.
+* **Skipping is a fake `ret`.** Internal calls the current run doesn't care
+  about are skipped by popping the return address and setting `rax = 0` from
+  a block hook on the function's first block.
+* **A mapped zero page.** Functions emulated in isolation get garbage
+  pointer arguments. Mapping the first 64 KiB as zeroes means `*arg` reads 0
+  instead of ending the run.
+* **Cheap resets.** Between runs only writable sections, the top of the
+  stack, the used part of the heap and the zero page are restored.
+
+Three problems came up while building it:
+
+1. **Translation-cache hooks.** Unicorn decides which hooks apply to a block
+   when it *translates* that block, and it caches translations between
+   `emu_start` calls. A hook added after code was already translated never
+   fires. For example, a hook at a decoder's return address, added before
+   the second caller ran, silently missed the return because that block was
+   cached from the first run, so its decoded strings vanished. Hooks are now
+   only ever added, never removed, and the cache is flushed whenever one is
+   added (`ctl_flush_tb`).
+2. **Global hooks are slow.** The first version used one global block hook
+   and one global write hook, which meant a Python callback for about 1M blocks
+   and 1.7M writes on `ssh`. Registering block hooks *per function start* lets
+   Unicorn compile them only into the blocks that matter, and the write hook
+   is now installed only once a decoder run needs it.
+3. **Capstone detail mode** dominated disassembly. Computing features from
+   `disasm_lite` output by parsing operand strings cut that stage from 7s
+   to 1.1s.
+
+Together, these brought `/usr/bin/ssh` (stripped, PIE, 1 MB, 564 functions)
+from 47s to 24s.
+
