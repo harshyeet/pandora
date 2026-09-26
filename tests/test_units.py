@@ -82,14 +82,14 @@ def test_raw_needs_arch(tmp_path):
 
 
 def test_raw_shellcode_stack_string(tmp_path):
-    # push-free stack string: mov dword [rsp-0x10], 'evil'; mov dword [rsp-0xc], '.com'; ret
-    code = bytes.fromhex("c74424f06576696c c74424f42e636f6d c64424f800 c3")
+    # push-free stack string: mov dword [rsp-0x10], 'cmd.'; mov dword [rsp-0xc], 'exe\0'; ret
+    code = bytes.fromhex("c74424f0636d642e c74424f465786500 c64424f800 c3")
     p = tmp_path / "sc.bin"
     p.write_bytes(code)
     from pandora.analyze import Options, analyze
 
     r = analyze(str(p), Options(raw_arch=64, modes=("stack",)))
-    assert "evil.com" in {s.value for s in r.strings}
+    assert "cmd.exe" in {s.value for s in r.strings}
 
 
 def test_cli_json_and_yara(tmp_path, capsys, corpus):
@@ -101,7 +101,7 @@ def test_cli_json_and_yara(tmp_path, capsys, corpus):
     assert any(s["kind"] == "decoded" for s in doc["strings"])
     rule = yar.read_text()
     assert rule.startswith("rule pandora_rolling_O0") and "uint32(0) == 0x464c457f" in rule
-    assert "http://update.evil-cdn.net/gate.php" in rule  # listed as hidden metadata
+    assert "http://update.example.net/gate.php" in rule  # listed as hidden metadata
 
 
 def test_cli_rejects_unknown_pass(capsys, corpus):

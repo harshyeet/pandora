@@ -19,132 +19,132 @@
         font-weight: 700;
     }
 
-    .terminal-3515842136-matrix {
+    .terminal-2602270213-matrix {
         font-family: Fira Code, monospace;
         font-size: 20px;
         line-height: 24.4px;
         font-variant-east-asian: full-width;
     }
 
-    .terminal-3515842136-title {
+    .terminal-2602270213-title {
         font-size: 18px;
         font-weight: bold;
         font-family: arial;
     }
 
-    .terminal-3515842136-r1 { fill: #8a8a8a }
-.terminal-3515842136-r2 { fill: #e6edf3 }
+    .terminal-2602270213-r1 { fill: #8a8a8a }
+.terminal-2602270213-r2 { fill: #e6edf3 }
     </style>
 
     <defs>
-    <clipPath id="terminal-3515842136-clip-terminal">
+    <clipPath id="terminal-2602270213-clip-terminal">
       <rect x="0" y="0" width="1121.3999999999999" height="584.5999999999999" />
     </clipPath>
-    <clipPath id="terminal-3515842136-line-0">
+    <clipPath id="terminal-2602270213-line-0">
     <rect x="0" y="1.5" width="1122.4" height="24.65"/>
             </clipPath>
-<clipPath id="terminal-3515842136-line-1">
+<clipPath id="terminal-2602270213-line-1">
     <rect x="0" y="25.9" width="1122.4" height="24.65"/>
             </clipPath>
-<clipPath id="terminal-3515842136-line-2">
+<clipPath id="terminal-2602270213-line-2">
     <rect x="0" y="50.3" width="1122.4" height="24.65"/>
             </clipPath>
-<clipPath id="terminal-3515842136-line-3">
+<clipPath id="terminal-2602270213-line-3">
     <rect x="0" y="74.7" width="1122.4" height="24.65"/>
             </clipPath>
-<clipPath id="terminal-3515842136-line-4">
+<clipPath id="terminal-2602270213-line-4">
     <rect x="0" y="99.1" width="1122.4" height="24.65"/>
             </clipPath>
-<clipPath id="terminal-3515842136-line-5">
+<clipPath id="terminal-2602270213-line-5">
     <rect x="0" y="123.5" width="1122.4" height="24.65"/>
             </clipPath>
-<clipPath id="terminal-3515842136-line-6">
+<clipPath id="terminal-2602270213-line-6">
     <rect x="0" y="147.9" width="1122.4" height="24.65"/>
             </clipPath>
-<clipPath id="terminal-3515842136-line-7">
+<clipPath id="terminal-2602270213-line-7">
     <rect x="0" y="172.3" width="1122.4" height="24.65"/>
             </clipPath>
-<clipPath id="terminal-3515842136-line-8">
+<clipPath id="terminal-2602270213-line-8">
     <rect x="0" y="196.7" width="1122.4" height="24.65"/>
             </clipPath>
-<clipPath id="terminal-3515842136-line-9">
+<clipPath id="terminal-2602270213-line-9">
     <rect x="0" y="221.1" width="1122.4" height="24.65"/>
             </clipPath>
-<clipPath id="terminal-3515842136-line-10">
+<clipPath id="terminal-2602270213-line-10">
     <rect x="0" y="245.5" width="1122.4" height="24.65"/>
             </clipPath>
-<clipPath id="terminal-3515842136-line-11">
+<clipPath id="terminal-2602270213-line-11">
     <rect x="0" y="269.9" width="1122.4" height="24.65"/>
             </clipPath>
-<clipPath id="terminal-3515842136-line-12">
+<clipPath id="terminal-2602270213-line-12">
     <rect x="0" y="294.3" width="1122.4" height="24.65"/>
             </clipPath>
-<clipPath id="terminal-3515842136-line-13">
+<clipPath id="terminal-2602270213-line-13">
     <rect x="0" y="318.7" width="1122.4" height="24.65"/>
             </clipPath>
-<clipPath id="terminal-3515842136-line-14">
+<clipPath id="terminal-2602270213-line-14">
     <rect x="0" y="343.1" width="1122.4" height="24.65"/>
             </clipPath>
-<clipPath id="terminal-3515842136-line-15">
+<clipPath id="terminal-2602270213-line-15">
     <rect x="0" y="367.5" width="1122.4" height="24.65"/>
             </clipPath>
-<clipPath id="terminal-3515842136-line-16">
+<clipPath id="terminal-2602270213-line-16">
     <rect x="0" y="391.9" width="1122.4" height="24.65"/>
             </clipPath>
-<clipPath id="terminal-3515842136-line-17">
+<clipPath id="terminal-2602270213-line-17">
     <rect x="0" y="416.3" width="1122.4" height="24.65"/>
             </clipPath>
-<clipPath id="terminal-3515842136-line-18">
+<clipPath id="terminal-2602270213-line-18">
     <rect x="0" y="440.7" width="1122.4" height="24.65"/>
             </clipPath>
-<clipPath id="terminal-3515842136-line-19">
+<clipPath id="terminal-2602270213-line-19">
     <rect x="0" y="465.1" width="1122.4" height="24.65"/>
             </clipPath>
-<clipPath id="terminal-3515842136-line-20">
+<clipPath id="terminal-2602270213-line-20">
     <rect x="0" y="489.5" width="1122.4" height="24.65"/>
             </clipPath>
-<clipPath id="terminal-3515842136-line-21">
+<clipPath id="terminal-2602270213-line-21">
     <rect x="0" y="513.9" width="1122.4" height="24.65"/>
             </clipPath>
-<clipPath id="terminal-3515842136-line-22">
+<clipPath id="terminal-2602270213-line-22">
     <rect x="0" y="538.3" width="1122.4" height="24.65"/>
             </clipPath>
     </defs>
 
-    <rect fill="#0d1117" stroke="rgba(255,255,255,0.35)" stroke-width="1" x="1" y="1" width="1139" height="633.6" rx="8"/><text class="terminal-3515842136-title" fill="#e6edf3" text-anchor="middle" x="569" y="27">YARA&#160;output</text>
+    <rect fill="#0d1117" stroke="rgba(255,255,255,0.35)" stroke-width="1" x="1" y="1" width="1139" height="633.6" rx="8"/><text class="terminal-2602270213-title" fill="#e6edf3" text-anchor="middle" x="569" y="27">YARA&#160;output</text>
             <g transform="translate(26,22)">
             <circle cx="0" cy="0" r="7" fill="#ff5f57"/>
             <circle cx="22" cy="0" r="7" fill="#febc2e"/>
             <circle cx="44" cy="0" r="7" fill="#28c840"/>
             </g>
         
-    <g transform="translate(9, 41)" clip-path="url(#terminal-3515842136-clip-terminal)">
+    <g transform="translate(9, 41)" clip-path="url(#terminal-2602270213-clip-terminal)">
     
-    <g class="terminal-3515842136-matrix">
-    <text class="terminal-3515842136-r1" x="0" y="20" textLength="12.2" clip-path="url(#terminal-3515842136-line-0)">$</text><text class="terminal-3515842136-r2" x="12.2" y="20" textLength="927.2" clip-path="url(#terminal-3515842136-line-0)">&#160;pandora&#160;tests/bin/rolling-O2&#160;--only&#160;decoded&#160;--yara&#160;rule.yar&#160;&amp;&amp;&#160;cat&#160;rule.yar</text><text class="terminal-3515842136-r2" x="1122.4" y="20" textLength="12.2" clip-path="url(#terminal-3515842136-line-0)">
-</text><text class="terminal-3515842136-r2" x="0" y="44.4" textLength="280.6" clip-path="url(#terminal-3515842136-line-1)">rule&#160;pandora_rolling_O2</text><text class="terminal-3515842136-r2" x="1122.4" y="44.4" textLength="12.2" clip-path="url(#terminal-3515842136-line-1)">
-</text><text class="terminal-3515842136-r2" x="0" y="68.8" textLength="12.2" clip-path="url(#terminal-3515842136-line-2)">{</text><text class="terminal-3515842136-r2" x="1122.4" y="68.8" textLength="12.2" clip-path="url(#terminal-3515842136-line-2)">
-</text><text class="terminal-3515842136-r2" x="0" y="93.2" textLength="109.8" clip-path="url(#terminal-3515842136-line-3)">&#160;&#160;&#160;&#160;meta:</text><text class="terminal-3515842136-r2" x="1122.4" y="93.2" textLength="12.2" clip-path="url(#terminal-3515842136-line-3)">
-</text><text class="terminal-3515842136-r2" x="0" y="117.6" textLength="353.8" clip-path="url(#terminal-3515842136-line-4)">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;generator&#160;=&#160;&quot;pandora&quot;</text><text class="terminal-3515842136-r2" x="1122.4" y="117.6" textLength="12.2" clip-path="url(#terminal-3515842136-line-4)">
-</text><text class="terminal-3515842136-r2" x="0" y="142" textLength="353.8" clip-path="url(#terminal-3515842136-line-5)">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;source&#160;=&#160;&quot;rolling-O2&quot;</text><text class="terminal-3515842136-r2" x="1122.4" y="142" textLength="12.2" clip-path="url(#terminal-3515842136-line-5)">
-</text><text class="terminal-3515842136-r2" x="0" y="166.4" textLength="829.6" clip-path="url(#terminal-3515842136-line-6)">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;hidden_0&#160;=&#160;&quot;http://update.evil-cdn.net/gate.php&quot;&#160;&#160;//&#160;decoded</text><text class="terminal-3515842136-r2" x="1122.4" y="166.4" textLength="12.2" clip-path="url(#terminal-3515842136-line-6)">
-</text><text class="terminal-3515842136-r2" x="0" y="190.8" textLength="1000.4" clip-path="url(#terminal-3515842136-line-7)">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;hidden_1&#160;=&#160;&quot;Software\\Microsoft\\Windows\\CurrentVersion\\Run&quot;&#160;&#160;//&#160;decoded</text><text class="terminal-3515842136-r2" x="1122.4" y="190.8" textLength="12.2" clip-path="url(#terminal-3515842136-line-7)">
-</text><text class="terminal-3515842136-r2" x="0" y="215.2" textLength="646.6" clip-path="url(#terminal-3515842136-line-8)">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;hidden_2&#160;=&#160;&quot;/tmp/.cache/x11-lock&quot;&#160;&#160;//&#160;decoded</text><text class="terminal-3515842136-r2" x="1122.4" y="215.2" textLength="12.2" clip-path="url(#terminal-3515842136-line-8)">
-</text><text class="terminal-3515842136-r2" x="0" y="239.6" textLength="658.8" clip-path="url(#terminal-3515842136-line-9)">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;hidden_3&#160;=&#160;&quot;beacon&#160;interval&#160;%d&#160;ms&quot;&#160;&#160;//&#160;decoded</text><text class="terminal-3515842136-r2" x="1122.4" y="239.6" textLength="12.2" clip-path="url(#terminal-3515842136-line-9)">
-</text><text class="terminal-3515842136-r2" x="0" y="264" textLength="170.8" clip-path="url(#terminal-3515842136-line-10)">&#160;&#160;&#160;&#160;condition:</text><text class="terminal-3515842136-r2" x="1122.4" y="264" textLength="12.2" clip-path="url(#terminal-3515842136-line-10)">
-</text><text class="terminal-3515842136-r2" x="0" y="288.4" textLength="378.2" clip-path="url(#terminal-3515842136-line-11)">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;uint32(0)&#160;==&#160;0x464c457f</text><text class="terminal-3515842136-r2" x="1122.4" y="288.4" textLength="12.2" clip-path="url(#terminal-3515842136-line-11)">
-</text><text class="terminal-3515842136-r2" x="0" y="312.8" textLength="12.2" clip-path="url(#terminal-3515842136-line-12)">}</text><text class="terminal-3515842136-r2" x="1122.4" y="312.8" textLength="12.2" clip-path="url(#terminal-3515842136-line-12)">
-</text><text class="terminal-3515842136-r2" x="0" y="337.2" textLength="366" clip-path="url(#terminal-3515842136-line-13)">pandora&#160;·&#160;tests/bin/rolling-O2</text><text class="terminal-3515842136-r2" x="1122.4" y="337.2" textLength="12.2" clip-path="url(#terminal-3515842136-line-13)">
-</text><text class="terminal-3515842136-r2" x="0" y="361.6" textLength="829.6" clip-path="url(#terminal-3515842136-line-14)">ELF&#160;64-bit&#160;·&#160;9&#160;functions&#160;·&#160;static&#160;0.00s,&#160;disasm&#160;0.00s,&#160;decoded&#160;0.00s</text><text class="terminal-3515842136-r2" x="1122.4" y="361.6" textLength="12.2" clip-path="url(#terminal-3515842136-line-14)">
-</text><text class="terminal-3515842136-r2" x="1122.4" y="386" textLength="12.2" clip-path="url(#terminal-3515842136-line-15)">
-</text><text class="terminal-3515842136-r2" x="0" y="410.4" textLength="219.6" clip-path="url(#terminal-3515842136-line-16)">DECODER&#160;CANDIDATES</text><text class="terminal-3515842136-r2" x="1122.4" y="410.4" textLength="12.2" clip-path="url(#terminal-3515842136-line-16)">
-</text><text class="terminal-3515842136-r2" x="0" y="434.8" textLength="793" clip-path="url(#terminal-3515842136-line-17)">&#160;&#160;0x0000401200&#160;&#160;decode&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;score&#160;&#160;&#160;6.5&#160;&#160;xrefs&#160;4</text><text class="terminal-3515842136-r2" x="1122.4" y="434.8" textLength="12.2" clip-path="url(#terminal-3515842136-line-17)">
-</text><text class="terminal-3515842136-r2" x="1122.4" y="459.2" textLength="12.2" clip-path="url(#terminal-3515842136-line-18)">
-</text><text class="terminal-3515842136-r2" x="0" y="483.6" textLength="744.2" clip-path="url(#terminal-3515842136-line-19)">DECODED&#160;STRINGS&#160;(4)&#160;&#160;recovered&#160;by&#160;emulating&#160;decoding&#160;routines</text><text class="terminal-3515842136-r2" x="1122.4" y="483.6" textLength="12.2" clip-path="url(#terminal-3515842136-line-19)">
-</text><text class="terminal-3515842136-r2" x="0" y="508" textLength="1012.6" clip-path="url(#terminal-3515842136-line-20)">&#160;&#160;&#160;17.9&#160;&#160;http://update.evil-cdn.net/gate.php&#160;[url,domain]&#160;&#160;call&#160;0x401072&#160;→&#160;0x401200</text><text class="terminal-3515842136-r2" x="1122.4" y="508" textLength="12.2" clip-path="url(#terminal-3515842136-line-20)">
-</text><text class="terminal-3515842136-r2" x="0" y="532.4" textLength="1110.2" clip-path="url(#terminal-3515842136-line-21)">&#160;&#160;&#160;14.8&#160;&#160;Software\Microsoft\Windows\CurrentVersion\Run&#160;[registry]&#160;&#160;call&#160;0x401086&#160;→&#160;0x401200</text><text class="terminal-3515842136-r2" x="1122.4" y="532.4" textLength="12.2" clip-path="url(#terminal-3515842136-line-21)">
-</text><text class="terminal-3515842136-r2" x="0" y="556.8" textLength="805.2" clip-path="url(#terminal-3515842136-line-22)">&#160;&#160;&#160;11.4&#160;&#160;/tmp/.cache/x11-lock&#160;[unixpath]&#160;&#160;call&#160;0x4010d6&#160;→&#160;0x401200</text><text class="terminal-3515842136-r2" x="1122.4" y="556.8" textLength="12.2" clip-path="url(#terminal-3515842136-line-22)">
-</text><text class="terminal-3515842136-r2" x="0" y="581.2" textLength="793" clip-path="url(#terminal-3515842136-line-23)">&#160;&#160;&#160;&#160;9.4&#160;&#160;beacon&#160;interval&#160;%d&#160;ms&#160;[format]&#160;&#160;call&#160;0x40109a&#160;→&#160;0x401200</text><text class="terminal-3515842136-r2" x="1122.4" y="581.2" textLength="12.2" clip-path="url(#terminal-3515842136-line-23)">
+    <g class="terminal-2602270213-matrix">
+    <text class="terminal-2602270213-r1" x="0" y="20" textLength="12.2" clip-path="url(#terminal-2602270213-line-0)">$</text><text class="terminal-2602270213-r2" x="12.2" y="20" textLength="927.2" clip-path="url(#terminal-2602270213-line-0)">&#160;pandora&#160;tests/bin/rolling-O2&#160;--only&#160;decoded&#160;--yara&#160;rule.yar&#160;&amp;&amp;&#160;cat&#160;rule.yar</text><text class="terminal-2602270213-r2" x="1122.4" y="20" textLength="12.2" clip-path="url(#terminal-2602270213-line-0)">
+</text><text class="terminal-2602270213-r2" x="0" y="44.4" textLength="280.6" clip-path="url(#terminal-2602270213-line-1)">rule&#160;pandora_rolling_O2</text><text class="terminal-2602270213-r2" x="1122.4" y="44.4" textLength="12.2" clip-path="url(#terminal-2602270213-line-1)">
+</text><text class="terminal-2602270213-r2" x="0" y="68.8" textLength="12.2" clip-path="url(#terminal-2602270213-line-2)">{</text><text class="terminal-2602270213-r2" x="1122.4" y="68.8" textLength="12.2" clip-path="url(#terminal-2602270213-line-2)">
+</text><text class="terminal-2602270213-r2" x="0" y="93.2" textLength="109.8" clip-path="url(#terminal-2602270213-line-3)">&#160;&#160;&#160;&#160;meta:</text><text class="terminal-2602270213-r2" x="1122.4" y="93.2" textLength="12.2" clip-path="url(#terminal-2602270213-line-3)">
+</text><text class="terminal-2602270213-r2" x="0" y="117.6" textLength="353.8" clip-path="url(#terminal-2602270213-line-4)">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;generator&#160;=&#160;&quot;pandora&quot;</text><text class="terminal-2602270213-r2" x="1122.4" y="117.6" textLength="12.2" clip-path="url(#terminal-2602270213-line-4)">
+</text><text class="terminal-2602270213-r2" x="0" y="142" textLength="353.8" clip-path="url(#terminal-2602270213-line-5)">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;source&#160;=&#160;&quot;rolling-O2&quot;</text><text class="terminal-2602270213-r2" x="1122.4" y="142" textLength="12.2" clip-path="url(#terminal-2602270213-line-5)">
+</text><text class="terminal-2602270213-r2" x="0" y="166.4" textLength="817.4" clip-path="url(#terminal-2602270213-line-6)">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;hidden_0&#160;=&#160;&quot;http://update.example.net/gate.php&quot;&#160;&#160;//&#160;decoded</text><text class="terminal-2602270213-r2" x="1122.4" y="166.4" textLength="12.2" clip-path="url(#terminal-2602270213-line-6)">
+</text><text class="terminal-2602270213-r2" x="0" y="190.8" textLength="1000.4" clip-path="url(#terminal-2602270213-line-7)">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;hidden_1&#160;=&#160;&quot;Software\\Microsoft\\Windows\\CurrentVersion\\Run&quot;&#160;&#160;//&#160;decoded</text><text class="terminal-2602270213-r2" x="1122.4" y="190.8" textLength="12.2" clip-path="url(#terminal-2602270213-line-7)">
+</text><text class="terminal-2602270213-r2" x="0" y="215.2" textLength="646.6" clip-path="url(#terminal-2602270213-line-8)">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;hidden_2&#160;=&#160;&quot;/tmp/.cache/x11-lock&quot;&#160;&#160;//&#160;decoded</text><text class="terminal-2602270213-r2" x="1122.4" y="215.2" textLength="12.2" clip-path="url(#terminal-2602270213-line-8)">
+</text><text class="terminal-2602270213-r2" x="0" y="239.6" textLength="658.8" clip-path="url(#terminal-2602270213-line-9)">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;hidden_3&#160;=&#160;&quot;beacon&#160;interval&#160;%d&#160;ms&quot;&#160;&#160;//&#160;decoded</text><text class="terminal-2602270213-r2" x="1122.4" y="239.6" textLength="12.2" clip-path="url(#terminal-2602270213-line-9)">
+</text><text class="terminal-2602270213-r2" x="0" y="264" textLength="170.8" clip-path="url(#terminal-2602270213-line-10)">&#160;&#160;&#160;&#160;condition:</text><text class="terminal-2602270213-r2" x="1122.4" y="264" textLength="12.2" clip-path="url(#terminal-2602270213-line-10)">
+</text><text class="terminal-2602270213-r2" x="0" y="288.4" textLength="378.2" clip-path="url(#terminal-2602270213-line-11)">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;uint32(0)&#160;==&#160;0x464c457f</text><text class="terminal-2602270213-r2" x="1122.4" y="288.4" textLength="12.2" clip-path="url(#terminal-2602270213-line-11)">
+</text><text class="terminal-2602270213-r2" x="0" y="312.8" textLength="12.2" clip-path="url(#terminal-2602270213-line-12)">}</text><text class="terminal-2602270213-r2" x="1122.4" y="312.8" textLength="12.2" clip-path="url(#terminal-2602270213-line-12)">
+</text><text class="terminal-2602270213-r2" x="0" y="337.2" textLength="366" clip-path="url(#terminal-2602270213-line-13)">pandora&#160;·&#160;tests/bin/rolling-O2</text><text class="terminal-2602270213-r2" x="1122.4" y="337.2" textLength="12.2" clip-path="url(#terminal-2602270213-line-13)">
+</text><text class="terminal-2602270213-r2" x="0" y="361.6" textLength="829.6" clip-path="url(#terminal-2602270213-line-14)">ELF&#160;64-bit&#160;·&#160;9&#160;functions&#160;·&#160;static&#160;0.00s,&#160;disasm&#160;0.00s,&#160;decoded&#160;0.01s</text><text class="terminal-2602270213-r2" x="1122.4" y="361.6" textLength="12.2" clip-path="url(#terminal-2602270213-line-14)">
+</text><text class="terminal-2602270213-r2" x="1122.4" y="386" textLength="12.2" clip-path="url(#terminal-2602270213-line-15)">
+</text><text class="terminal-2602270213-r2" x="0" y="410.4" textLength="219.6" clip-path="url(#terminal-2602270213-line-16)">DECODER&#160;CANDIDATES</text><text class="terminal-2602270213-r2" x="1122.4" y="410.4" textLength="12.2" clip-path="url(#terminal-2602270213-line-16)">
+</text><text class="terminal-2602270213-r2" x="0" y="434.8" textLength="793" clip-path="url(#terminal-2602270213-line-17)">&#160;&#160;0x0000401200&#160;&#160;decode&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;score&#160;&#160;&#160;6.5&#160;&#160;xrefs&#160;4</text><text class="terminal-2602270213-r2" x="1122.4" y="434.8" textLength="12.2" clip-path="url(#terminal-2602270213-line-17)">
+</text><text class="terminal-2602270213-r2" x="1122.4" y="459.2" textLength="12.2" clip-path="url(#terminal-2602270213-line-18)">
+</text><text class="terminal-2602270213-r2" x="0" y="483.6" textLength="744.2" clip-path="url(#terminal-2602270213-line-19)">DECODED&#160;STRINGS&#160;(4)&#160;&#160;recovered&#160;by&#160;emulating&#160;decoding&#160;routines</text><text class="terminal-2602270213-r2" x="1122.4" y="483.6" textLength="12.2" clip-path="url(#terminal-2602270213-line-19)">
+</text><text class="terminal-2602270213-r2" x="0" y="508" textLength="1000.4" clip-path="url(#terminal-2602270213-line-20)">&#160;&#160;&#160;18.0&#160;&#160;http://update.example.net/gate.php&#160;[url,domain]&#160;&#160;call&#160;0x401072&#160;→&#160;0x401200</text><text class="terminal-2602270213-r2" x="1122.4" y="508" textLength="12.2" clip-path="url(#terminal-2602270213-line-20)">
+</text><text class="terminal-2602270213-r2" x="0" y="532.4" textLength="1110.2" clip-path="url(#terminal-2602270213-line-21)">&#160;&#160;&#160;14.8&#160;&#160;Software\Microsoft\Windows\CurrentVersion\Run&#160;[registry]&#160;&#160;call&#160;0x401086&#160;→&#160;0x401200</text><text class="terminal-2602270213-r2" x="1122.4" y="532.4" textLength="12.2" clip-path="url(#terminal-2602270213-line-21)">
+</text><text class="terminal-2602270213-r2" x="0" y="556.8" textLength="805.2" clip-path="url(#terminal-2602270213-line-22)">&#160;&#160;&#160;11.4&#160;&#160;/tmp/.cache/x11-lock&#160;[unixpath]&#160;&#160;call&#160;0x4010d6&#160;→&#160;0x401200</text><text class="terminal-2602270213-r2" x="1122.4" y="556.8" textLength="12.2" clip-path="url(#terminal-2602270213-line-22)">
+</text><text class="terminal-2602270213-r2" x="0" y="581.2" textLength="793" clip-path="url(#terminal-2602270213-line-23)">&#160;&#160;&#160;&#160;9.4&#160;&#160;beacon&#160;interval&#160;%d&#160;ms&#160;[format]&#160;&#160;call&#160;0x40109a&#160;→&#160;0x401200</text><text class="terminal-2602270213-r2" x="1122.4" y="581.2" textLength="12.2" clip-path="url(#terminal-2602270213-line-23)">
 </text>
     </g>
     </g>

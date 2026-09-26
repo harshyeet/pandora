@@ -18,7 +18,7 @@ import sys
 # ------------------------------------------------------------------ secrets
 
 ROLLING_SECRETS = {
-    "url": "http://update.evil-cdn.net/gate.php",
+    "url": "http://update.example.net/gate.php",
     "runkey": "Software\\Microsoft\\Windows\\CurrentVersion\\Run",
     "fmt": "beacon interval %d ms",
     "lock": "/tmp/.cache/x11-lock",  # only decoded on a branch the emulator does not take
@@ -27,7 +27,7 @@ STACK_SECRETS = {
     "ps": "powershell -nop -w hidden",
     "drop": "C:\\Users\\Public\\svc.exe",
 }
-TIGHT_SECRET = "185.220.101.47:4444"
+TIGHT_SECRET = "203.0.113.47:4444"
 TIGHT_KEY = 0x5A
 XOR_SECRET = "http://198.51.100.23/payload.bin"
 XOR_KEY = 0x41

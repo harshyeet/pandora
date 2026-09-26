@@ -20,8 +20,8 @@
     <ellipse cx="0" cy="-40" rx="150" ry="95" fill="url(#glow)"/>
     <!-- strings escaping -->
     <g font-size="16">
-      <text x="-178" y="-150" fill="#7ee787" opacity=".95">http://update.evil-cdn.net/gate.php</text>
-      <text x="40" y="-112" fill="#79c0ff" opacity=".9">185.220.101.47:4444</text>
+      <text x="-178" y="-150" fill="#7ee787" opacity=".95">http://update.example.net/gate.php</text>
+      <text x="40" y="-112" fill="#79c0ff" opacity=".9">203.0.113.47:4444</text>
       <text x="-236" y="-118" fill="#e3b341" opacity=".85">C:\Users\Public\svc.exe</text>
       <text x="-30" y="-180" fill="#d2a8ff" opacity=".7">powershell -nop -w hidden</text>
       <text x="-250" y="-40" fill="#ff7b72" opacity=".8">Software\...\Run</text>

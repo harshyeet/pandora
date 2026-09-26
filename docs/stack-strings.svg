@@ -19,80 +19,80 @@
         font-weight: 700;
     }
 
-    .terminal-3241674401-matrix {
+    .terminal-2572879414-matrix {
         font-family: Fira Code, monospace;
         font-size: 20px;
         line-height: 24.4px;
         font-variant-east-asian: full-width;
     }
 
-    .terminal-3241674401-title {
+    .terminal-2572879414-title {
         font-size: 18px;
         font-weight: bold;
         font-family: arial;
     }
 
-    .terminal-3241674401-r1 { fill: #8a8a8a }
-.terminal-3241674401-r2 { fill: #e6edf3 }
-.terminal-3241674401-r3 { fill: #e6edf3;font-weight: bold }
-.terminal-3241674401-r4 { fill: #8f959b }
-.terminal-3241674401-r5 { fill: #7ee787 }
-.terminal-3241674401-r6 { fill: #e3b341 }
+    .terminal-2572879414-r1 { fill: #8a8a8a }
+.terminal-2572879414-r2 { fill: #e6edf3 }
+.terminal-2572879414-r3 { fill: #e6edf3;font-weight: bold }
+.terminal-2572879414-r4 { fill: #8f959b }
+.terminal-2572879414-r5 { fill: #7ee787 }
+.terminal-2572879414-r6 { fill: #e3b341 }
     </style>
 
     <defs>
-    <clipPath id="terminal-3241674401-clip-terminal">
+    <clipPath id="terminal-2572879414-clip-terminal">
       <rect x="0" y="0" width="1121.3999999999999" height="243.0" />
     </clipPath>
-    <clipPath id="terminal-3241674401-line-0">
+    <clipPath id="terminal-2572879414-line-0">
     <rect x="0" y="1.5" width="1122.4" height="24.65"/>
             </clipPath>
-<clipPath id="terminal-3241674401-line-1">
+<clipPath id="terminal-2572879414-line-1">
     <rect x="0" y="25.9" width="1122.4" height="24.65"/>
             </clipPath>
-<clipPath id="terminal-3241674401-line-2">
+<clipPath id="terminal-2572879414-line-2">
     <rect x="0" y="50.3" width="1122.4" height="24.65"/>
             </clipPath>
-<clipPath id="terminal-3241674401-line-3">
+<clipPath id="terminal-2572879414-line-3">
     <rect x="0" y="74.7" width="1122.4" height="24.65"/>
             </clipPath>
-<clipPath id="terminal-3241674401-line-4">
+<clipPath id="terminal-2572879414-line-4">
     <rect x="0" y="99.1" width="1122.4" height="24.65"/>
             </clipPath>
-<clipPath id="terminal-3241674401-line-5">
+<clipPath id="terminal-2572879414-line-5">
     <rect x="0" y="123.5" width="1122.4" height="24.65"/>
             </clipPath>
-<clipPath id="terminal-3241674401-line-6">
+<clipPath id="terminal-2572879414-line-6">
     <rect x="0" y="147.9" width="1122.4" height="24.65"/>
             </clipPath>
-<clipPath id="terminal-3241674401-line-7">
+<clipPath id="terminal-2572879414-line-7">
     <rect x="0" y="172.3" width="1122.4" height="24.65"/>
             </clipPath>
-<clipPath id="terminal-3241674401-line-8">
+<clipPath id="terminal-2572879414-line-8">
     <rect x="0" y="196.7" width="1122.4" height="24.65"/>
             </clipPath>
     </defs>
 
-    <rect fill="#0d1117" stroke="rgba(255,255,255,0.35)" stroke-width="1" x="1" y="1" width="1139" height="292" rx="8"/><text class="terminal-3241674401-title" fill="#e6edf3" text-anchor="middle" x="569" y="27">stack&#160;strings</text>
+    <rect fill="#0d1117" stroke="rgba(255,255,255,0.35)" stroke-width="1" x="1" y="1" width="1139" height="292" rx="8"/><text class="terminal-2572879414-title" fill="#e6edf3" text-anchor="middle" x="569" y="27">stack&#160;strings</text>
             <g transform="translate(26,22)">
             <circle cx="0" cy="0" r="7" fill="#ff5f57"/>
             <circle cx="22" cy="0" r="7" fill="#febc2e"/>
             <circle cx="44" cy="0" r="7" fill="#28c840"/>
             </g>
         
-    <g transform="translate(9, 41)" clip-path="url(#terminal-3241674401-clip-terminal)">
+    <g transform="translate(9, 41)" clip-path="url(#terminal-2572879414-clip-terminal)">
     
-    <g class="terminal-3241674401-matrix">
-    <text class="terminal-3241674401-r1" x="0" y="20" textLength="12.2" clip-path="url(#terminal-3241674401-line-0)">$</text><text class="terminal-3241674401-r2" x="12.2" y="20" textLength="488" clip-path="url(#terminal-3241674401-line-0)">&#160;pandora&#160;tests/bin/stack-O0&#160;--only&#160;stack</text><text class="terminal-3241674401-r2" x="1122.4" y="20" textLength="12.2" clip-path="url(#terminal-3241674401-line-0)">
-</text><text class="terminal-3241674401-r3" x="0" y="44.4" textLength="341.6" clip-path="url(#terminal-3241674401-line-1)">pandora&#160;·&#160;tests/bin/stack-O0</text><text class="terminal-3241674401-r2" x="1122.4" y="44.4" textLength="12.2" clip-path="url(#terminal-3241674401-line-1)">
-</text><text class="terminal-3241674401-r4" x="0" y="68.8" textLength="817.4" clip-path="url(#terminal-3241674401-line-2)">ELF&#160;64-bit&#160;·&#160;11&#160;functions&#160;·&#160;static&#160;0.00s,&#160;disasm&#160;0.00s,&#160;stack&#160;0.01s</text><text class="terminal-3241674401-r2" x="1122.4" y="68.8" textLength="12.2" clip-path="url(#terminal-3241674401-line-2)">
-</text><text class="terminal-3241674401-r2" x="1122.4" y="93.2" textLength="12.2" clip-path="url(#terminal-3241674401-line-3)">
-</text><text class="terminal-3241674401-r3" x="0" y="117.6" textLength="207.4" clip-path="url(#terminal-3241674401-line-4)">TIGHT&#160;STRINGS&#160;(1)</text><text class="terminal-3241674401-r4" x="231.8" y="117.6" textLength="475.8" clip-path="url(#terminal-3241674401-line-4)">built&#160;on&#160;the&#160;stack&#160;and&#160;decoded&#160;in&#160;place</text><text class="terminal-3241674401-r2" x="1122.4" y="117.6" textLength="12.2" clip-path="url(#terminal-3241674401-line-4)">
-</text><text class="terminal-3241674401-r4" x="24.4" y="142" textLength="61" clip-path="url(#terminal-3241674401-line-5)">&#160;11.6</text><text class="terminal-3241674401-r5" x="109.8" y="142" textLength="231.8" clip-path="url(#terminal-3241674401-line-5)">185.220.101.47:4444</text><text class="terminal-3241674401-r6" x="341.6" y="142" textLength="85.4" clip-path="url(#terminal-3241674401-line-5)">&#160;[ipv4]</text><text class="terminal-3241674401-r4" x="451.4" y="142" textLength="134.2" clip-path="url(#terminal-3241674401-line-5)">in&#160;0x401285</text><text class="terminal-3241674401-r2" x="1122.4" y="142" textLength="12.2" clip-path="url(#terminal-3241674401-line-5)">
-</text><text class="terminal-3241674401-r2" x="1122.4" y="166.4" textLength="12.2" clip-path="url(#terminal-3241674401-line-6)">
-</text><text class="terminal-3241674401-r3" x="0" y="190.8" textLength="207.4" clip-path="url(#terminal-3241674401-line-7)">STACK&#160;STRINGS&#160;(2)</text><text class="terminal-3241674401-r4" x="231.8" y="190.8" textLength="475.8" clip-path="url(#terminal-3241674401-line-7)">assembled&#160;byte&#160;by&#160;byte&#160;in&#160;a&#160;stack&#160;frame</text><text class="terminal-3241674401-r2" x="1122.4" y="190.8" textLength="12.2" clip-path="url(#terminal-3241674401-line-7)">
-</text><text class="terminal-3241674401-r4" x="24.4" y="215.2" textLength="61" clip-path="url(#terminal-3241674401-line-8)">&#160;13.9</text><text class="terminal-3241674401-r5" x="109.8" y="215.2" textLength="280.6" clip-path="url(#terminal-3241674401-line-8)">C:\Users\Public\svc.exe</text><text class="terminal-3241674401-r6" x="390.4" y="215.2" textLength="170.8" clip-path="url(#terminal-3241674401-line-8)">&#160;[winpath,exe]</text><text class="terminal-3241674401-r4" x="585.6" y="215.2" textLength="134.2" clip-path="url(#terminal-3241674401-line-8)">in&#160;0x4011eb</text><text class="terminal-3241674401-r2" x="1122.4" y="215.2" textLength="12.2" clip-path="url(#terminal-3241674401-line-8)">
-</text><text class="terminal-3241674401-r4" x="24.4" y="239.6" textLength="61" clip-path="url(#terminal-3241674401-line-9)">&#160;12.3</text><text class="terminal-3241674401-r5" x="109.8" y="239.6" textLength="305" clip-path="url(#terminal-3241674401-line-9)">powershell&#160;-nop&#160;-w&#160;hidden</text><text class="terminal-3241674401-r6" x="414.8" y="239.6" textLength="122" clip-path="url(#terminal-3241674401-line-9)">&#160;[command]</text><text class="terminal-3241674401-r4" x="561.2" y="239.6" textLength="134.2" clip-path="url(#terminal-3241674401-line-9)">in&#160;0x401149</text><text class="terminal-3241674401-r2" x="1122.4" y="239.6" textLength="12.2" clip-path="url(#terminal-3241674401-line-9)">
+    <g class="terminal-2572879414-matrix">
+    <text class="terminal-2572879414-r1" x="0" y="20" textLength="12.2" clip-path="url(#terminal-2572879414-line-0)">$</text><text class="terminal-2572879414-r2" x="12.2" y="20" textLength="488" clip-path="url(#terminal-2572879414-line-0)">&#160;pandora&#160;tests/bin/stack-O0&#160;--only&#160;stack</text><text class="terminal-2572879414-r2" x="1122.4" y="20" textLength="12.2" clip-path="url(#terminal-2572879414-line-0)">
+</text><text class="terminal-2572879414-r3" x="0" y="44.4" textLength="341.6" clip-path="url(#terminal-2572879414-line-1)">pandora&#160;·&#160;tests/bin/stack-O0</text><text class="terminal-2572879414-r2" x="1122.4" y="44.4" textLength="12.2" clip-path="url(#terminal-2572879414-line-1)">
+</text><text class="terminal-2572879414-r4" x="0" y="68.8" textLength="817.4" clip-path="url(#terminal-2572879414-line-2)">ELF&#160;64-bit&#160;·&#160;11&#160;functions&#160;·&#160;static&#160;0.00s,&#160;disasm&#160;0.00s,&#160;stack&#160;0.01s</text><text class="terminal-2572879414-r2" x="1122.4" y="68.8" textLength="12.2" clip-path="url(#terminal-2572879414-line-2)">
+</text><text class="terminal-2572879414-r2" x="1122.4" y="93.2" textLength="12.2" clip-path="url(#terminal-2572879414-line-3)">
+</text><text class="terminal-2572879414-r3" x="0" y="117.6" textLength="207.4" clip-path="url(#terminal-2572879414-line-4)">TIGHT&#160;STRINGS&#160;(1)</text><text class="terminal-2572879414-r4" x="231.8" y="117.6" textLength="475.8" clip-path="url(#terminal-2572879414-line-4)">built&#160;on&#160;the&#160;stack&#160;and&#160;decoded&#160;in&#160;place</text><text class="terminal-2572879414-r2" x="1122.4" y="117.6" textLength="12.2" clip-path="url(#terminal-2572879414-line-4)">
+</text><text class="terminal-2572879414-r4" x="24.4" y="142" textLength="61" clip-path="url(#terminal-2572879414-line-5)">&#160;11.5</text><text class="terminal-2572879414-r5" x="109.8" y="142" textLength="207.4" clip-path="url(#terminal-2572879414-line-5)">203.0.113.47:4444</text><text class="terminal-2572879414-r6" x="317.2" y="142" textLength="85.4" clip-path="url(#terminal-2572879414-line-5)">&#160;[ipv4]</text><text class="terminal-2572879414-r4" x="427" y="142" textLength="134.2" clip-path="url(#terminal-2572879414-line-5)">in&#160;0x401285</text><text class="terminal-2572879414-r2" x="1122.4" y="142" textLength="12.2" clip-path="url(#terminal-2572879414-line-5)">
+</text><text class="terminal-2572879414-r2" x="1122.4" y="166.4" textLength="12.2" clip-path="url(#terminal-2572879414-line-6)">
+</text><text class="terminal-2572879414-r3" x="0" y="190.8" textLength="207.4" clip-path="url(#terminal-2572879414-line-7)">STACK&#160;STRINGS&#160;(2)</text><text class="terminal-2572879414-r4" x="231.8" y="190.8" textLength="475.8" clip-path="url(#terminal-2572879414-line-7)">assembled&#160;byte&#160;by&#160;byte&#160;in&#160;a&#160;stack&#160;frame</text><text class="terminal-2572879414-r2" x="1122.4" y="190.8" textLength="12.2" clip-path="url(#terminal-2572879414-line-7)">
+</text><text class="terminal-2572879414-r4" x="24.4" y="215.2" textLength="61" clip-path="url(#terminal-2572879414-line-8)">&#160;13.9</text><text class="terminal-2572879414-r5" x="109.8" y="215.2" textLength="280.6" clip-path="url(#terminal-2572879414-line-8)">C:\Users\Public\svc.exe</text><text class="terminal-2572879414-r6" x="390.4" y="215.2" textLength="170.8" clip-path="url(#terminal-2572879414-line-8)">&#160;[winpath,exe]</text><text class="terminal-2572879414-r4" x="585.6" y="215.2" textLength="134.2" clip-path="url(#terminal-2572879414-line-8)">in&#160;0x4011eb</text><text class="terminal-2572879414-r2" x="1122.4" y="215.2" textLength="12.2" clip-path="url(#terminal-2572879414-line-8)">
+</text><text class="terminal-2572879414-r4" x="24.4" y="239.6" textLength="61" clip-path="url(#terminal-2572879414-line-9)">&#160;12.3</text><text class="terminal-2572879414-r5" x="109.8" y="239.6" textLength="305" clip-path="url(#terminal-2572879414-line-9)">powershell&#160;-nop&#160;-w&#160;hidden</text><text class="terminal-2572879414-r6" x="414.8" y="239.6" textLength="122" clip-path="url(#terminal-2572879414-line-9)">&#160;[command]</text><text class="terminal-2572879414-r4" x="561.2" y="239.6" textLength="134.2" clip-path="url(#terminal-2572879414-line-9)">in&#160;0x401149</text><text class="terminal-2572879414-r2" x="1122.4" y="239.6" textLength="12.2" clip-path="url(#terminal-2572879414-line-9)">
 </text>
     </g>
     </g>
